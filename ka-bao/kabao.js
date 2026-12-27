@@ -18,7 +18,7 @@
     var b = { who: who, own: face, face: face, x: x, v: 0, r: r, turn: 0, joined: joined, till: 0, el: document.createElement("div"), shade: document.createElement("div") };
     b.el.className = "bun"; b.shade.className = "shade"; b.el.appendChild(img("body-" + who)); b.pic = b.el.appendChild(img("face-" + face)); things.appendChild(b.shade); things.appendChild(b.el); return b;
   }
-  var pip = bun("pip", "joy", 560, 54, true), all = [bun("gigi", "silly", 330, 38, true), bun("momo", "curious", 215, 36, true), pip, bun("blossom", "shy", 1980, 36), bun("matcha", "smile", 3560, 36), bun("sumi", "determined", 5000, 36)];
+  var bao = bun("bao", "joy", 560, 54, true), all = [bun("gigi", "silly", 330, 38, true), bun("momo", "curious", 215, 36, true), bao, bun("blossom", "shy", 1980, 36), bun("matcha", "smile", 3560, 36), bun("sumi", "determined", 5000, 36)];
   function pull(b, face, secs) { b.till = clock + secs; wear(b, face); }
   function wear(b, face) { if (b.face !== face) { b.face = face; b.pic.src = "assets/face-" + face + ".webp"; } }
 
@@ -31,20 +31,20 @@
   function shout(b) { var e = document.createElement("div"); e.className = "shout"; e.textContent = b.who.charAt(0).toUpperCase() + b.who.slice(1) + "!"; things.appendChild(e); shouts.push({ el: e, b: b, till: clock + 1.4 }); }
 
   // ---- rolling: the pull of a leaning world along the slope under each bun
-  var clock = 0, lean = 0, want = 0, eye = pip.x, shouts = [], idle = 0, WAY = Math.PI / 180;
+  var clock = 0, lean = 0, want = 0, eye = bao.x, shouts = [], idle = 0, WAY = Math.PI / 180;
   function step(dt) {
     var a = lean * 44 * WAY;
     all.forEach(function (b) {
       if (!b.joined) return;
-      var acc = 1000 * Math.sin(a - slope(b.x)), gap = pip.x - b.x;
-      if (b !== pip && Math.abs(gap) > 190) acc += (gap - (gap > 0 ? 190 : -190)) * 6;
+      var acc = 1000 * Math.sin(a - slope(b.x)), gap = bao.x - b.x;
+      if (b !== bao && Math.abs(gap) > 190) acc += (gap - (gap > 0 ? 190 : -190)) * 6;
       b.v += acc * dt; b.v *= 1 - .8 * dt; b.v = Math.max(-1000, Math.min(1000, b.v));
       var d = b.v * dt; b.x += d * Math.cos(slope(b.x)); b.turn += d / b.r;
     });
     all.sort(function (p, q) { return p.x - q.x; });
     for (var i = 1; i < all.length; i++) {
       var p = all[i - 1], q = all[i], over = (p.r + q.r) * .95 - (q.x - p.x); if (over <= 0) continue;
-      [p, q].forEach(function (b, n) { if (!b.joined) { b.joined = true; b.v = pip.v * .8; pull(b, "starry", 1.5); pull(pip, "love", 1.1); shout(b); } });
+      [p, q].forEach(function (b, n) { if (!b.joined) { b.joined = true; b.v = bao.v * .8; pull(b, "starry", 1.5); pull(bao, "love", 1.1); shout(b); } });
       var share = q.r * q.r / (p.r * p.r + q.r * q.r); p.x -= over * share * .5; q.x += over * (1 - share) * .5;
       if (p.v > q.v) { var both = p.v * (1 - share) + q.v * share; p.v = both - 12; q.v = both + 12; }
     }
@@ -52,13 +52,13 @@
   function steer(dt) {
     if (tilted !== null) want = tilted; else if (held !== null) want = held; else if (keys) want = keys;
     else if (pointed !== null && clock - pointedAt < 6) want = pointed;
-    else want = Math.max(-.35, Math.min(1, (330 - pip.v) / 260));          // nobody is tipping it: it rolls along gently by itself
+    else want = Math.max(-.35, Math.min(1, (330 - bao.v) / 260));          // nobody is tipping it: it rolls along gently by itself
     lean += (want - lean) * (1 - Math.exp(-dt * 6));
   }
   function faces(dt) {
-    idle = Math.abs(pip.v) < 22 ? idle + dt : 0;
-    if (clock > pip.till) wear(pip, idle > 5 ? "sleepy" : Math.abs(pip.v) > 560 ? "whee" : pip.v > 0 && pip.v < 190 && slope(pip.x) > .3 ? "determined" : "joy");
-    all.forEach(function (b) { if (b !== pip && clock > b.till) wear(b, b.own); });
+    idle = Math.abs(bao.v) < 22 ? idle + dt : 0;
+    if (clock > bao.till) wear(bao, idle > 5 ? "sleepy" : Math.abs(bao.v) > 560 ? "whee" : bao.v > 0 && bao.v < 190 && slope(bao.x) > .3 ? "determined" : "joy");
+    all.forEach(function (b) { if (b !== bao && clock > b.till) wear(b, b.own); });
   }
 
   // ---- drawing
@@ -85,7 +85,7 @@
   function frame(now) {
     if (!running) return; var dt = Math.min(.05, (now - last) / 1000 || 0); last = now; spare += dt;
     while (spare >= 1 / 120) { spare -= 1 / 120; clock += 1 / 120; steer(1 / 120); step(1 / 120); }
-    faces(dt); eye += (pip.x + pip.v * .18 - eye) * (1 - Math.exp(-dt * 5)); gather(); draw(); requestAnimationFrame(frame);
+    faces(dt); eye += (bao.x + bao.v * .18 - eye) * (1 - Math.exp(-dt * 5)); gather(); draw(); requestAnimationFrame(frame);
   }
   function settle() { var go = seen && !stopped && !document.hidden; if (go && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } running = go; }
 
@@ -115,7 +115,7 @@
   document.addEventListener("visibilitychange", settle);
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; settle(); }).observe(hero);
   measure(); addEventListener("resize", function () { measure(); draw(); });
-  for (var n = 0; n < 60; n++) { clock += 1 / 120; steer(1 / 120); step(1 / 120); } eye = pip.x; draw(); settle();
+  for (var n = 0; n < 60; n++) { clock += 1 / 120; steer(1 / 120); step(1 / 120); } eye = bao.x; draw(); settle();
 
   // ---- the ledges: a strip of turf under each row, however many buns fit across
   var shelf = $(".shelf");

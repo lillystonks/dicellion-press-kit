@@ -61,14 +61,15 @@ figcaption { padding: 13px 8px 4px; text-align: center; text-wrap: balance; font
 /* the diary page: each month keeps its calendar beside its entries */
 [hidden] { display: none !important; }
 .intro p { font-size: 1.2rem; max-width: 54ch; margin-top: 14px; }
-.filter { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.filter button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 18px 6px 8px; border: 2px solid #6A2B5240; border-radius: 14px; background: #fff; color: var(--deep); font: 600 1.05rem/1.2 Lora, Georgia, serif; cursor: pointer; }
-.filter button:first-child { padding-left: 18px; } .filter button:hover { border-color: var(--deep); } .filter button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: #fff; } .filter img { width: 32px; height: 32px; border-radius: 8px; }
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+.filter button { padding: 0; border: 0; border-radius: 14px; background: none; color: var(--deep); font: 600 1.05rem/1.2 Lora, Georgia, serif; cursor: pointer; transition: transform .2s; } .filter button:hover { transform: translateY(-3px); }
+.filter button:first-child { min-height: 56px; padding: 0 20px; background: #fff; box-shadow: inset 0 0 0 2px #6A2B5240; } .filter button:first-child[aria-pressed="true"] { background: var(--deep); box-shadow: none; color: #fff; }
+.filter img { width: 56px; height: 56px; border-radius: 13px; } .filter button:has(img)[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--pale), 0 0 0 6px var(--deep); }
 .month { display: grid; grid-template-columns: 268px minmax(0, 1fr); column-gap: clamp(32px, 4.6vw, 72px); margin-top: clamp(48px, 5vw, 72px); }
 .side { position: sticky; top: 32px; align-self: start; }
 .calendar { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-size: 1rem; } .calendar caption { text-align: left; font-size: 1.5rem; font-weight: 700; color: var(--deep); padding-bottom: 12px; } .calendar th { font-weight: 500; padding-bottom: 4px; } .calendar td { height: 38px; padding: 1px; color: #7D6675; }
 .calendar a { display: grid; place-items: center; width: 34px; height: 34px; margin: auto; border-radius: 50%; background: var(--deep); color: #fff; font-weight: 700; text-decoration: none; } .calendar a:hover { background: var(--tag); color: #572143; } .calendar a.off { background: #6A2B5226; color: var(--deep); }
-.month article { grid-template-columns: minmax(0, 1fr); row-gap: 24px; scroll-margin-top: 8px; } .month article:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.month article { grid-template-columns: minmax(0, 1fr); row-gap: 24px; scroll-margin-top: 8px; } .month article:first-child { margin-top: 0; padding-top: 0; border-top: 0; } .month article:nth-child(1 of :not([hidden])) { margin-top: 0; padding-top: 0; border-top: 0; }
 .month article header { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 852px; } .month .icons { margin-top: 0; }
 .month h3 time { display: grid; grid-template-columns: auto auto; column-gap: 14px; align-items: center; } .month h3 b { grid-row: 1 / span 2; margin: 0; } .month h3 span:first-child { grid-column: 2; align-self: end; } .month h3 span:last-child { grid-column: 2; grid-row: 2; align-self: start; }
 @media (max-width: 1000px) { .month { grid-template-columns: minmax(0, 1fr); row-gap: 36px; } .side { position: static; max-width: 340px; } .month article header { max-width: none; } }
@@ -86,6 +87,7 @@ figcaption { padding: 13px 8px 4px; text-align: center; text-wrap: balance; font
   .diary h3 time { display: grid; grid-template-columns: auto auto; column-gap: 14px; align-items: center; } .diary h3 b { grid-row: 1 / span 2; margin: 0; } .diary h3 span:first-child { grid-column: 2; align-self: end; } .diary h3 span:last-child { grid-column: 2; grid-row: 2; align-self: start; }
 }
 @media (max-width: 640px) {
+  .filter { gap: 11px; } .filter button:first-child { min-height: 48px; padding: 0 16px; } .filter img { width: 48px; height: 48px; border-radius: 11px; }
   .play { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 8px; } .play a { width: auto; font-size: .92rem; gap: 9px; } .play img { width: 64px; height: 64px; border-radius: 15px; } .play li:first-child a { margin-left: 0; } .apps ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; width: 100%; } .small { flex-wrap: nowrap; }
   .top { padding-top: 20px; } .wordmark { width: 132px; } .top nav { gap: 18px; font-size: 1rem; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 26px; } .logo { width: 208px; }
@@ -93,5 +95,5 @@ figcaption { padding: 13px 8px 4px; text-align: center; text-wrap: balance; font
   .games b { font-size: 1.25rem; margin-top: 26px; } .line { font-size: .98rem; } .runs { padding-top: 10px; }
   .item.solo:has(figure) { grid-template-columns: minmax(0, 1fr); gap: 0; } .item.solo .words { margin-top: 20px; } .diary h3 { font-size: 1.1rem; } .icons img { width: 46px; height: 46px; } .items { justify-content: center; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cover, .hero, .hero h1, .icons a, .play img { transition: none; } .games a:hover .cover, .icons a:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cover, .hero, .hero h1, .icons a, .play img, .filter button { transition: none; } .games a:hover .cover, .icons a:hover, .filter button:hover { transform: none; } }
 @media (max-width: 370px) { .wordmark { width: 104px; } .top { gap: 12px; } .top nav { gap: 13px; font-size: .92rem; } }
