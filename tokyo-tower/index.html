@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tokyo Tower: one tower, all of Tokyo inside</title>
+<meta name="description" content="Build a tower in Tokyo floor by floor, fill it with shops and homes, and look after the people who move in. In development for iPhone and iPad.">
+<meta name="theme-color" content="#8CBDDD">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tokyo Tower">
+<meta property="og:description" content="One tower. All of Tokyo inside. In development for iPhone and iPad.">
+<meta property="og:url" content="https://retrospectgames.co.uk/tokyo-tower/">
+<meta property="og:image" content="https://retrospectgames.co.uk/assets/games/tokyo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://retrospectgames.co.uk/tokyo-tower/">
+<link rel="icon" type="image/png" href="/assets/icons/tokyo.png">
+<link rel="stylesheet" href="tower.css">
+</head>
+<body data-hour="day">
+<a class="skip" href="#floors">Skip to the page</a>
+<header class="bar">
+  <a class="studio" href="/" aria-label="Retro Spect"></a>
+  <nav aria-label="Sections"><a href="#floors">Floors</a><a href="#people">People</a><a href="#city">City</a><a href="/diary/">Diary</a></nav>
+</header>
+
+<main>
+  <!-- The street behind and the game in the phone are at the same hour. The clips are recordings of the game: Scripts/frames-of.swift -->
+  <section class="hero" aria-label="Tokyo Tower">
+    <div class="streets" aria-hidden="true"><picture class="street" data-for="day"><source type="image/avif" srcset="assets/street-day.avif"><img src="assets/street-day.jpg" width="2550" height="1158" alt=""></picture><picture class="street" data-for="evening"><source type="image/avif" srcset="assets/street-evening.avif"><img src="assets/street-evening.jpg" width="2550" height="1158" alt=""></picture><picture class="street" data-for="night"><source type="image/avif" srcset="assets/street-night.avif"><img src="assets/street-night.jpg" width="2550" height="1158" alt=""></picture></div>
+    <div class="in">
+      <div class="words">
+        <h1>Tokyo Tower <span lang="ja" class="kanji" aria-hidden="true">東京</span></h1>
+        <p class="line"><span>One tower.</span> <span>All of Tokyo inside.</span></p>
+        <p class="lede">Build a tower floor by floor, fill it with shops and homes, and look after the people who move in.</p>
+        <div class="hours" role="group" aria-label="Time of day"><button type="button" data-set="day" aria-pressed="true">Day</button><button type="button" data-set="evening" aria-pressed="false">Evening</button><button type="button" data-set="night" aria-pressed="false">Night</button></div>
+        <p class="fine">In development for iPhone and iPad. <button type="button" class="still" data-still hidden>Pause the tower</button></p>
+      </div>
+      <div class="phone"><div class="screen"><img src="assets/day.jpg" width="640" height="1390" data-poster alt="The game on an iPhone: a cutaway tower with ramen, books, coffee and sushi on its floors, a lift shaft at the side and traffic on the street below."><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div></div>
+    </div>
+  </section>
+
+  <section class="floors" id="floors">
+    <div class="intro">
+      <h2>You choose what goes on every floor</h2>
+      <p>Floors go up one at a time. Each shop has its own busy hours, so a good tower has something open at any time of day. Tap a shop to do it up.</p>
+    </div>
+    <ol class="tower" data-tower>
+      <li class="roof" data-floor><img src="assets/roof.png" width="1300" height="462" alt="A roof garden with pines, cherry blossom, tables and a parasol."><div class="about"><h3>Roof garden <span lang="ja">屋上庭園</span></h3><p>There’s only room for one. Nothing makes people more comfortable.</p></div></li>
+      <li data-floor><span class="no" aria-hidden="true">7</span><button type="button" class="shop" data-shop="tea-room" aria-label="Tea room: do it up"><img src="assets/tea-room-1.jpg" width="1100" height="254" loading="lazy" alt=""></button>
+        <div class="about"><h3>Tea room <span lang="ja">茶室</span></h3><p>Calm afternoons, and a boost to everyone’s comfort.</p><p class="level" data-level role="status"><span class="hide">Level 1 of 5</span><i class="on"></i><i></i><i></i><i></i><i></i></p></div></li>
+      <li data-floor><span class="no" aria-hidden="true">6</span><button type="button" class="shop" data-shop="clothing" aria-label="Clothing: do it up"><img src="assets/clothing-1.jpg" width="1100" height="254" loading="lazy" alt=""></button>
+        <div class="about"><h3>Clothing <span lang="ja">アパレル</span></h3><p>Busy from lunch until late. Sleepy in the morning.</p><p class="level" data-level role="status"><span class="hide">Level 1 of 5</span><i class="on"></i><i></i><i></i><i></i><i></i></p></div></li>
+      <li data-floor><span class="no" aria-hidden="true">5</span><button type="button" class="shop" data-shop="bookstore" aria-label="Bookshop: do it up"><img src="assets/bookstore-1.jpg" width="1100" height="254" loading="lazy" alt=""></button>
+        <div class="about"><h3>Bookshop <span lang="ja">書店</span></h3><p>A quiet afternoon favourite.</p><p class="level" data-level role="status"><span class="hide">Level 1 of 5</span><i class="on"></i><i></i><i></i><i></i><i></i></p></div></li>
+      <li data-floor><span class="no" aria-hidden="true">4</span><button type="button" class="shop" data-shop="coffee" aria-label="Coffee: do it up"><img src="assets/coffee-1.jpg" width="1100" height="254" loading="lazy" alt=""></button>
+        <div class="about"><h3>Coffee <span lang="ja">カフェ</span></h3><p>Busiest first thing in the morning.</p><p class="level" data-level role="status"><span class="hide">Level 1 of 5</span><i class="on"></i><i></i><i></i><i></i><i></i></p></div></li>
+      <li data-floor><span class="no" aria-hidden="true">3</span><button type="button" class="shop" data-shop="sushi" aria-label="Sushi: do it up"><img src="assets/sushi-1.jpg" width="1100" height="254" loading="lazy" alt=""></button>
+        <div class="about"><h3>Sushi <span lang="ja">寿司</span></h3><p>An evening counter. Hardly a soul before lunch.</p><p class="level" data-level role="status"><span class="hide">Level 1 of 5</span><i class="on"></i><i></i><i></i><i></i><i></i></p></div></li>
+      <li data-floor><span class="no" aria-hidden="true">2</span><button type="button" class="shop" data-shop="ramen" aria-label="Ramen: do it up"><img src="assets/ramen-1.jpg" width="1100" height="254" loading="lazy" alt=""></button>
+        <div class="about"><h3>Ramen <span lang="ja">ラーメン</span></h3><p>Comes alive after dark.</p><p class="level" data-level role="status"><span class="hide">Level 1 of 5</span><i class="on"></i><i></i><i></i><i></i><i></i></p></div></li>
+      <li data-floor><span class="no" aria-hidden="true">1</span><button type="button" class="shop" data-shop="convenience" aria-label="Convenience store: do it up"><img src="assets/convenience-1.jpg" width="1100" height="254" loading="lazy" alt=""></button>
+        <div class="about"><h3>Convenience store <span lang="ja">コンビニ</span></h3><p>Open all hours, with steady trade day and night.</p><p class="level" data-level role="status"><span class="hide">Level 1 of 5</span><i class="on"></i><i></i><i></i><i></i><i></i></p></div></li>
+      <li class="lobby" data-floor><span class="no" aria-hidden="true">G</span><img src="assets/lobby.jpg" width="1100" height="373" loading="lazy" alt="The lobby, with its glass doors and olive trees."><div class="about"><h3>Lobby <span lang="ja">ロビー</span></h3><p>Parcels and crates of supplies wait here for the lift.</p></div></li>
+      <li class="car" aria-hidden="true"><img src="assets/lift.png" width="120" height="211" alt=""></li>
+    </ol>
+  </section>
+
+  <section class="people" id="people">
+    <div class="intro">
+      <h2>The people have opinions</h2>
+      <p>Everyone who moves in has a job that suits them and two favourite places. They’re happiest when the tower has both, and nobody is ever lost or punished. An unhappy citizen is just a puzzle.</p>
+    </div>
+    <ul class="crowd"><li><q>Tea tastes better when nobody is in a hurry.</q><img src="assets/citizen-1.png" width="320" height="480" loading="lazy" alt=""></li><li><q>I came for one book and stayed all afternoon.</q><img src="assets/citizen-2.png" width="320" height="480" loading="lazy" alt=""></li><li><q>I went in for tea and came out with six things.</q><img src="assets/citizen-3.png" width="320" height="480" loading="lazy" alt=""></li><li><q>I know the café’s playlist by heart.</q><img src="assets/citizen-4.png" width="320" height="480" loading="lazy" alt=""></li></ul>
+  </section>
+
+  <section class="city" id="city">
+    <div class="pair">
+      <picture><source type="image/avif" srcset="assets/map.avif"><img src="assets/map.jpg" width="1600" height="1066" loading="lazy" alt="Tokyo from above, with a river, red bridges, cherry trees, a railway and the tower in the middle."></picture>
+      <div>
+        <h2>Lines to the rest of the city</h2>
+        <p>Open a railway line to a district and its people start to visit. Each district has its favourites, so where you connect to changes what’s worth building.</p>
+      </div>
+    </div>
+    <dl class="lines"><div><dt>Shimokitazawa <span lang="ja">下北沢</span></dt><dd>Loves coffee, books and clothes</dd></div><div><dt>Asakusa <span lang="ja">浅草</span></dt><dd>Loves tea, sushi and ramen</dd></div><div><dt>Akihabara <span lang="ja">秋葉原</span></dt><dd>Loves convenience stores, books and shared desks</dd></div><div><dt>Marunouchi <span lang="ja">丸の内</span></dt><dd>Loves offices, shared desks and coffee</dd></div><div><dt>Harajuku <span lang="ja">原宿</span></dt><dd>Loves clothes, design and coffee</dd></div><div><dt>Ueno <span lang="ja">上野</span></dt><dd>Loves roof gardens, tea and a good clinic</dd></div></dl>
+  </section>
+
+  <section class="facts" aria-label="More about the game">
+    <dl>
+      <div><dt>A day in the tower</dt><dd>It lasts twelve minutes, from the first coffee to the last bowl of ramen, and the city changes with it.</dd></div>
+      <div><dt>The pace</dt><dd>It’s calm. Shops sell until they run out, then wait for you to send up another crate. Nothing is taken away while you’re gone.</dd></div>
+      <div><dt>When?</dt><dd>It’s in development for iPhone and iPad. The <a href="/diary/">development diary</a> says how it’s coming along.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer><p>© <a href="/">Retro Spect</a> 2026</p></footer>
+<script src="tower.js" defer></script>
+</body>
+</html>

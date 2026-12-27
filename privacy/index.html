@@ -23,10 +23,14 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .date { color: var(--muted); }
 footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; }
+/* the Retro Spect logo, back to the home page */
+.studio { display: block; width: max-content; margin-bottom: 28px; color: inherit; }
+.studio::before { content: ""; display: block; width: 206px; height: 46px; background: currentColor; forced-color-adjust: none; -webkit-mask: url("/assets/retro-spect.svg") left center / contain no-repeat; mask: url("/assets/retro-spect.svg") left center / contain no-repeat; }
 </style>
 </head>
 <body>
 <main>
+<a class="studio" href="/" aria-label="Retro Spect"></a>
 <h1>Dicellion Privacy Policy</h1>
 <p class="date">For Dicellion on iPhone and iPad. Last updated 20 December 2026.</p>
 

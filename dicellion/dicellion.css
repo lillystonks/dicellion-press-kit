@@ -1,0 +1,54 @@
+/* Dicellion's own page: the Dusk board's sea green, the title's cool white, Aldrich as in the game. */
+@font-face { font-family: "Aldrich"; src: url("/assets/fonts/Aldrich-Regular.ttf"); font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("/assets/fonts/Nunito.ttf"); font-weight: 200 1000; font-display: swap; }
+:root { --sea: #2BB6A8; --night: #0C3335; --ice: #F0FAFF; --glass: #CDEBE5; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--ice); font: 500 1.0625rem/1.6 "Nunito", system-ui, sans-serif; }
+h1, h2, p, dl, dd, ul, figure { margin: 0; }
+h2 { font: 400 clamp(1.6rem, 3.6vw, 2.75rem)/1.15 "Aldrich", sans-serif; text-wrap: balance; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #FF9DB0; outline-offset: 3px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 24px; background: #1E7F78; }
+.bar a { white-space: nowrap; text-decoration: none; padding: 8px 0; font-weight: 700; } .bar a:hover { text-decoration: underline; }
+.bar .studio { padding: 0; }
+.bar nav { display: flex; gap: clamp(14px, 3vw, 32px); }
+.title { background: linear-gradient(#24877F, var(--sea) 46%); position: relative; }
+.title .words { text-align: center; padding: clamp(40px, 7vw, 84px) 24px 0; position: relative; z-index: 1; color: #fff; }
+.title h1 img { width: min(720px, 84vw); margin: 0 auto; }
+.title .words p:last-child { color: #06292A; font-weight: 700; }
+.lede { font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.45; }
+.title .lede { margin-top: 26px; color: #06292A; font-weight: 700; }
+.buy { margin: 26px 0 14px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-block; background: var(--night); color: #fff; padding: 14px 26px; border-radius: 10px; font-weight: 800; text-decoration: none; }
+.btn:hover { background: #061f20; }
+.btn.quiet { background: #fff; color: var(--night); } .btn.quiet:hover { background: var(--glass); }
+.board { width: 100%; min-height: 300px; object-fit: cover; -webkit-mask: linear-gradient(transparent, #000 34%); mask: linear-gradient(transparent, #000 34%); }
+.rule { background: var(--ice); color: var(--night); padding: clamp(56px, 9vw, 120px) max(24px, calc((100vw - 1080px) / 2)); }
+.rule .lede { max-width: 60ch; margin-top: 18px; }
+.faces { display: flex; flex-wrap: wrap; gap: 26px 44px; margin: 44px 0; }
+.group { display: flex; gap: 6px; }
+.die { --d: clamp(34px, 4vw, 46px); flex: none; width: var(--d); height: var(--d); border-radius: 22%; background: #fff; box-shadow: 0 5px 0 #A9CFC9, 0 0 0 1px #C6E1DC; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: calc(var(--d) * .13); }
+.die i { width: calc(var(--d) * .18); height: calc(var(--d) * .18); border-radius: 50%; background: #1E8F85; place-self: center; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.film { background: #000; } .film video { width: min(1280px, 100%); aspect-ratio: 16 / 9; margin: 0 auto; }
+.modes { padding: clamp(56px, 9vw, 120px) max(24px, calc((100vw - 1080px) / 2)); }
+.modes dl { margin-top: 32px; } .modes dl div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 6px 32px; padding: 22px 0; border-top: 2px solid #2B6A67; }
+.modes dt { font: 400 1.35rem/1.3 "Aldrich", sans-serif; color: #7BE3D7; }
+.themes h2 { padding: 0 max(24px, calc((100vw - 1080px) / 2)) 36px; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shots figure { position: relative; } .shots img { width: 100%; }
+.shots figcaption { position: absolute; left: 0; bottom: 0; background: var(--night); padding: 5px 14px; font-weight: 700; }
+.last { padding: clamp(56px, 9vw, 120px) max(24px, calc((100vw - 1080px) / 2)); background: var(--sea); color: #06292A; }
+.last p { margin: 24px 0 36px; } .last ul { padding-left: 1.2em; font-weight: 600; }
+footer { padding: 32px 24px 44px; text-align: center; } footer p + p { margin-top: 6px; } footer p:nth-child(2) a { margin: 0 10px; }
+@media (max-width: 760px) { .two, .modes dl div { grid-template-columns: 1fr; } .shots { grid-template-columns: 1fr; } .bar { padding-inline: 18px; font-size: .95rem; } .bar nav { gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* the Retro Spect logo, back to the home page: painted in this page's own colour */
+.studio { display: block; flex: none; }
+.studio::before { content: ""; display: block; width: 206px; height: 46px; background: currentColor; forced-color-adjust: none; -webkit-mask: url("/assets/retro-spect.svg") left center / contain no-repeat; mask: url("/assets/retro-spect.svg") left center / contain no-repeat; transition: transform .2s; }
+.studio:hover::before { transform: scale(1.04); }
+@media (max-width: 760px) { .studio::before { width: 42px; height: 42px; -webkit-mask: url("/assets/retro-spect-mark.svg") left center / contain no-repeat; mask: url("/assets/retro-spect-mark.svg") left center / contain no-repeat; } }
+@media (prefers-reduced-motion: reduce) { .studio::before { transition: none; } .studio:hover::before { transform: none; } }

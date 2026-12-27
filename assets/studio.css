@@ -1,0 +1,91 @@
+/* Retro Spect: the home page and the diary. White, one soft plum for the words, and yellow kept for what's in development. */
+@font-face { font-family: Lora; src: url("fonts/Lora.ttf"); font-weight: 400 700; font-display: swap; }
+:root { --deep: #6A2B52; --text: #6B5263; --pale: #F8EFF4; --tag: #FFC93C; --side: clamp(20px, 4.4vw, 64px); }
+* { box-sizing: border-box; } h1, h2, h3, h4, p, ul, figure { margin: 0; padding: 0; } svg, img { display: block; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--text); font: 400 1.125rem/1.65 Lora, Georgia, serif; }
+a { color: var(--deep); text-underline-offset: .22em; text-decoration-thickness: 1px; } a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--deep); outline-offset: 5px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: #fff; padding: 10px 14px; z-index: 9; }
+h1, h2, h3, h4 { color: var(--deep); line-height: 1.12; text-wrap: balance; }
+.top, .hero, .games, .in, .base { max-width: 1400px; margin-inline: auto; padding-inline: var(--side); }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 28px; }
+.name a { display: block; } .wordmark { width: 178px; height: auto; } .top nav { display: flex; gap: 30px; }
+.top nav a { text-decoration: none; padding: 8px 0; font-weight: 500; } .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.hero { display: grid; grid-template-columns: clamp(220px, 23vw, 316px) minmax(0, 1fr); gap: clamp(32px, 5vw, 76px); align-items: center; padding-block: clamp(32px, 4vw, 56px) clamp(52px, 5.4vw, 76px); }
+.hero, .hero h1 { color: var(--deep); transition: color .35s; } .logo svg { width: 100%; height: auto; }
+.hero h1 { font-weight: 700; font-size: clamp(2.5rem, 5.7vw, 60px); line-height: 1.08; letter-spacing: -.025em; max-width: 16ch; }
+/* pointing at a game lends its colour to the logo and the headline */
+body:has([data-g="dicellion"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #14766D; }
+body:has([data-g="riichi"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #1B45C4; }
+body:has([data-g="skyline"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #B9552A; }
+body:has([data-g="beth"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #000; }
+body:has([data-g="tokyo"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #CC3A27; }
+
+/* as many across as fit, so the next game simply joins the end */
+.games ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 204px), 1fr)); gap: 56px clamp(24px, 2.6vw, 40px); }
+.games a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; } .cover { display: block; position: relative; transition: transform .3s cubic-bezier(.2, .8, .3, 1); }
+.cover img { width: 100%; height: auto; border-radius: 10px; } .games a:hover .cover { transform: translateY(-8px); }
+.tag { position: absolute; left: -10px; bottom: -14px; padding: 9px 20px 11px 18px; background: var(--tag); color: #572143; font-weight: 700; font-size: 1.22rem; line-height: 1.1; border-radius: 0 999px 999px 0; box-shadow: 0 5px 14px #57214340; }
+.tag::before { content: ""; position: absolute; left: 0; top: 100%; border: 5px solid; border-color: #B98508 #B98508 transparent transparent; }
+.tag.out { background: #14766D; color: #fff; } .tag.soon { background: #C4122B; color: #fff; } .tag.soon::before { border-color: #6E0817 #6E0817 transparent transparent; } .tag.out::before { border-color: #0A4540 #0A4540 transparent transparent; }
+.games b { display: block; margin-top: 32px; font-size: 1.6rem; line-height: 1.2; color: var(--deep); } .line { display: block; margin-top: 6px; line-height: 1.5; font-size: 1.05rem; }
+.runs { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: auto; padding-top: 14px; color: var(--deep); font-size: 1rem; font-weight: 600; line-height: 1.2; } .runs > span { display: inline-flex; align-items: center; gap: 7px; } .runs svg { width: 26px; height: 26px; flex: none; }
+
+.diary { background: var(--pale); margin-top: clamp(72px, 8vw, 120px); padding-block: clamp(56px, 6.5vw, 96px); } .diary.alone { margin-top: 36px; min-height: 70vh; }
+.diary h2, .diary h1 { font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 700; letter-spacing: -.02em; }
+/* a day is one row: the date with the icons of its games, then the games side by side.
+   A column is never wider than 402px, the most Dice with Beth's pictures may be shown at. */
+.diary article { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: clamp(28px, 4vw, 64px); margin-top: 48px; padding-top: 48px; border-top: 2px solid #6A2B5229; }
+.diary h3 { font-size: 1.2rem; font-weight: 500; line-height: 1.3; } .diary h3 span, .diary h3 b { display: block; } .diary h3 b { font-size: 60px; font-weight: 700; line-height: 1; letter-spacing: -.03em; margin: 2px 0 6px -2px; }
+.icons { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; } .icons a { display: block; border-radius: 12px; transition: transform .2s; } .icons a:hover { transform: translateY(-3px); } .icons img { width: 52px; height: 52px; border-radius: 12px; }
+.items { display: flex; flex-wrap: wrap; gap: 44px clamp(24px, 3.2vw, 48px); }
+.item { flex: 1 1 280px; max-width: 402px; }
+.item img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 5px; }
+/* a picture is a print stuck in a notebook: white mount, a strip of tape, the caption written on the mount */
+.item figure { position: relative; align-self: start; padding: 12px; background: #fff; border-radius: 8px; box-shadow: 0 1px 2px #5721431f, 0 12px 28px #5721431c; }
+.item figure::before { content: ""; position: absolute; z-index: 1; top: -13px; left: 50%; width: 92px; height: 27px; margin-left: -46px; background: #FFC93CD9; transform: rotate(-2.5deg); }
+figcaption { padding: 13px 8px 4px; text-align: center; text-wrap: balance; font-size: 1.12rem; font-weight: 600; line-height: 1.35; color: var(--deep); }
+.words { margin-top: 20px; } h4 { font-size: 1.5rem; font-weight: 700; } h4 a { text-decoration: none; } h4 a:hover { text-decoration: underline; } .words p { margin-top: 8px; line-height: 1.6; }
+/* a day with only one game puts its words beside the picture */
+.item.solo:has(figure) { max-width: none; display: grid; grid-template-columns: minmax(0, 402px) minmax(0, 46ch); gap: clamp(24px, 3.2vw, 48px); } .item.solo .words { margin-top: 0; }
+.all { margin-top: 56px; font-size: 1.2rem; font-weight: 600; }
+
+/* the diary page: each month keeps its calendar beside its entries */
+[hidden] { display: none !important; }
+.intro p { font-size: 1.2rem; max-width: 54ch; margin-top: 14px; }
+.filter { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.filter button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 18px 6px 8px; border: 2px solid #6A2B5240; border-radius: 14px; background: #fff; color: var(--deep); font: 600 1.05rem/1.2 Lora, Georgia, serif; cursor: pointer; }
+.filter button:first-child { padding-left: 18px; } .filter button:hover { border-color: var(--deep); } .filter button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: #fff; } .filter img { width: 32px; height: 32px; border-radius: 8px; }
+.month { display: grid; grid-template-columns: 268px minmax(0, 1fr); column-gap: clamp(32px, 4.6vw, 72px); margin-top: clamp(48px, 5vw, 72px); }
+.side { position: sticky; top: 32px; align-self: start; }
+.calendar { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; font-size: 1rem; } .calendar caption { text-align: left; font-size: 1.5rem; font-weight: 700; color: var(--deep); padding-bottom: 12px; } .calendar th { font-weight: 500; padding-bottom: 4px; } .calendar td { height: 38px; padding: 1px; color: #7D6675; }
+.calendar a { display: grid; place-items: center; width: 34px; height: 34px; margin: auto; border-radius: 50%; background: var(--deep); color: #fff; font-weight: 700; text-decoration: none; } .calendar a:hover { background: var(--tag); color: #572143; } .calendar a.off { background: #6A2B5226; color: var(--deep); }
+.month article { grid-template-columns: minmax(0, 1fr); row-gap: 24px; scroll-margin-top: 8px; } .month article:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.month article header { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 852px; } .month .icons { margin-top: 0; }
+.month h3 time { display: grid; grid-template-columns: auto auto; column-gap: 14px; align-items: center; } .month h3 b { grid-row: 1 / span 2; margin: 0; } .month h3 span:first-child { grid-column: 2; align-self: end; } .month h3 span:last-child { grid-column: 2; grid-row: 2; align-self: start; }
+@media (max-width: 1000px) { .month { grid-template-columns: minmax(0, 1fr); row-gap: 36px; } .side { position: static; max-width: 340px; } .month article header { max-width: none; } }
+
+/* the footer: a plum band with every game's icon */
+.foot { background: var(--deep); color: #fff; } .foot ul { list-style: none; } .base { padding-block: clamp(48px, 5vw, 72px) 36px; }
+.play { display: flex; flex-wrap: wrap; gap: 28px clamp(28px, 4vw, 56px); } .play a { display: grid; justify-items: center; gap: 12px; width: 124px; text-align: center; color: #fff; font-size: 1.1rem; font-weight: 600; line-height: 1.25; text-decoration: none; } .play img { width: 92px; height: 92px; border-radius: 21px; box-shadow: 0 0 0 2px #ffffff2e; transition: transform .2s; } .play a:hover img { transform: translateY(-5px); } .play a:hover span { text-decoration: underline; text-decoration-thickness: 2px; }
+.play li:first-child a { margin-left: -16px; }
+.apps { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 34px; margin-top: clamp(36px, 4vw, 52px); padding-top: 24px; border-top: 1px solid #ffffff3d; font-size: 1.05rem; } .apps ul { display: flex; flex-wrap: wrap; gap: 14px 30px; } .apps a { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; text-decoration: none; } .apps a:hover { text-decoration: underline; text-decoration-thickness: 2px; } .apps img { width: 46px; height: 46px; border-radius: 11px; }
+.small { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; margin-top: 28px; padding-top: 24px; border-top: 1px solid #ffffff3d; font-size: 1rem; } .small ul { display: flex; flex-wrap: wrap; gap: 10px 28px; } .small { align-items: center; } .small ul { align-items: center; } .small a { color: #fff; } .way { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px; border-radius: 10px; transition: background .2s; } .way svg { width: 30px; height: 30px; } .way:hover { background: #ffffff26; } .foot a:focus-visible { outline-color: #fff; }
+#games, #diary { scroll-margin-top: 24px; } .diary#diary { scroll-margin-top: 0; }
+@media (max-width: 1000px) {
+  .diary article { grid-template-columns: minmax(0, 1fr); }
+  .diary article { margin-top: 36px; padding-top: 32px; row-gap: 24px; } .diary header { display: flex; justify-content: space-between; align-items: center; gap: 16px; } .icons { margin-top: 0; justify-content: flex-end; }
+  .diary h3 time { display: grid; grid-template-columns: auto auto; column-gap: 14px; align-items: center; } .diary h3 b { grid-row: 1 / span 2; margin: 0; } .diary h3 span:first-child { grid-column: 2; align-self: end; } .diary h3 span:last-child { grid-column: 2; grid-row: 2; align-self: start; }
+}
+@media (max-width: 640px) {
+  .play { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 8px; } .play a { width: auto; font-size: .92rem; gap: 9px; } .play img { width: 64px; height: 64px; border-radius: 15px; } .play li:first-child a { margin-left: 0; } .apps ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; width: 100%; } .small { flex-wrap: nowrap; }
+  .top { padding-top: 20px; } .wordmark { width: 132px; } .top nav { gap: 18px; font-size: 1rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 26px; } .logo { width: 208px; }
+  .games ul { grid-template-columns: 1fr 1fr; gap: 36px 20px; } .tag { font-size: .95rem; padding: 7px 13px 8px 12px; left: -7px; bottom: -12px; } .tag::before { border-width: 3.5px; }
+  .games b { font-size: 1.25rem; margin-top: 26px; } .line { font-size: .98rem; } .runs { gap: 6px 12px; padding-top: 10px; font-size: .95rem; } .runs > span { gap: 5px; } .runs svg { width: 22px; height: 22px; }
+  .item.solo:has(figure) { grid-template-columns: minmax(0, 1fr); gap: 0; } .item.solo .words { margin-top: 20px; } .diary h3 { font-size: 1.1rem; } .icons img { width: 46px; height: 46px; } .items { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cover, .hero, .hero h1, .icons a, .play img { transition: none; } .games a:hover .cover, .icons a:hover { transform: none; } }

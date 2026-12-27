@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dicellion: a fast, fizzing dice puzzler</title>
+<meta name="description" content="Roll dice across a glassy board, tip each one onto a new face and line up matches. Out now on Steam for Windows and macOS, with a free demo.">
+<meta name="theme-color" content="#0C3335">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dicellion">
+<meta property="og:description" content="A fast, fizzing dice puzzler. Out now on Steam for Windows and macOS, with a free demo.">
+<meta property="og:url" content="https://retrospectgames.co.uk/dicellion/">
+<meta property="og:image" content="https://retrospectgames.co.uk/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://retrospectgames.co.uk/dicellion/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="dicellion.css">
+</head>
+<body>
+<header class="bar"><a class="studio" href="/" aria-label="Retro Spect"></a><nav aria-label="Dicellion"><a href="#play">How to play</a><a href="#themes">Themes</a><a href="press/">Press kit</a></nav></header>
+
+<main>
+  <section class="title">
+    <div class="words">
+      <h1><img src="/preview/dicellion_logo_white.png" alt="Dicellion"></h1>
+      <p class="lede">A fast, fizzing puzzle game about tumbling dice into place.</p>
+      <p class="buy"><a class="btn" href="https://store.steampowered.com/app/5370760/Dicellion/">Get it on Steam</a> <a class="btn quiet" href="#trailer">Watch the trailer</a></p>
+      <p>Out now for Windows and macOS. There’s a free demo on the same page.</p>
+    </div>
+    <img class="board" src="/preview/dicellion_key_art_3840x1240.jpg" alt="White dice with teal pips tumbling across a glassy board">
+  </section>
+
+  <section class="rule" id="play">
+    <h2>A group of any number, showing that number</h2>
+    <p class="lede">Tip a die and a new face comes up. Two 2s score. So do three 3s, and so on up to six 6s. Ones never score, so roll them out of the way.</p>
+    <div class="faces" id="faces" role="img" aria-label="Two 2s, three 3s, four 4s, five 5s and six 6s score."></div>
+    <div class="two">
+      <p>A group doesn’t vanish straight away. It sinks into the board, and every matching die you cram in before it goes fuses into a bigger score. Clear again quickly to build a chain multiplier.</p>
+      <p>Inspired by the cult PlayStation classic Devil Dice, it takes a minute to learn and a weekend to master, and you’ll still be chasing one more chain long after you meant to stop.</p>
+    </div>
+  </section>
+
+  <section class="film" id="trailer" aria-label="Trailer">
+    <video controls preload="none" playsinline poster="/preview/dicellion_trailer_thumbnail_1920x1080.jpg"><source src="/Dicellion_Trailer_1080p60.mp4" type="video/mp4"></video>
+  </section>
+
+  <section class="modes">
+    <h2>Three ways to play</h2>
+    <dl>
+      <div><dt>Start</dt><dd>Five stages, each with a checklist of groups to make. Clear one and you keep its theme and soundtrack.</dd></div>
+      <div><dt>Unlimited</dt><dd>Pure score attack. The dice keep coming, the board keeps filling and the levels keep climbing.</dd></div>
+      <div><dt>Multiplayer</dt><dd>Head-to-head on one machine, against a friend or the bot. Share a board and steal each other’s groups, or race on a board each.</dd></div>
+    </dl>
+  </section>
+
+  <section class="themes" id="themes">
+    <h2>Every theme has its own dice and music</h2>
+    <div class="shots">
+      <figure><img src="/preview/dicellion_dusk_1920x1080.jpg" alt="The Dusk theme: white dice on a sea-green board" loading="lazy"><figcaption>Dusk</figcaption></figure>
+      <figure><img src="/preview/dicellion_paper_1920x1080.jpg" alt="The Paper theme" loading="lazy"><figcaption>Paper</figcaption></figure>
+      <figure><img src="/preview/dicellion_monument_1920x1080.jpg" alt="The Monument theme" loading="lazy"><figcaption>Monument</figcaption></figure>
+      <figure><img src="/preview/dicellion_pixel_1920x1080.jpg" alt="The Pixel theme" loading="lazy"><figcaption>Pixel</figcaption></figure>
+      <figure><img src="/preview/dicellion_glyph_1920x1080.jpg" alt="The Glyph theme" loading="lazy"><figcaption>Glyph</figcaption></figure>
+      <figure><img src="/preview/dicellion_versus_1920x1080.jpg" alt="Two boards side by side in a split-screen match" loading="lazy"><figcaption>Split-screen versus</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="last">
+    <h2>One more chain?</h2>
+    <p><a class="btn" href="https://store.steampowered.com/app/5370760/Dicellion/">Get it on Steam</a></p>
+    <ul>
+      <li>Keyboard or controller. Two players need two controllers.</li>
+      <li>High-contrast dice, adjustable roll speed and keyboard-only play.</li>
+      <li>In English and 28 more languages.</li>
+      <li>25 Steam achievements, with leaderboards for every kind of match.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>Design, code and art by <a href="/">Retro Spect</a>. Music by Xen^.</p>
+  <p><a href="press/">Press kit</a> <a href="mailto:hello@retrospectgames.co.uk?subject=Dicellion">Contact</a></p>
+  <p>© Retro Spect 2026</p>
+</footer>
+<script>
+(function () {
+  var PIPS = { 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }, faces = document.getElementById("faces");
+  for (var n = 2; n <= 6; n++) {
+    var group = document.createElement("span"); group.className = "group";
+    for (var i = 0; i < n; i++) { var d = document.createElement("span"); d.className = "die"; for (var c = 0; c < 9; c++) d.appendChild(document.createElement(PIPS[n].indexOf(c) >= 0 ? "i" : "span")); group.appendChild(d); }
+    faces.appendChild(group);
+  }
+})();
+</script>
+</body>
+</html>

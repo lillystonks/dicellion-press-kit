@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dice with Beth: Death is inevitable. Beth is negotiable.</title>
+<meta name="description" content="A dark comedy for iPhone. Death is on holiday in Hull, Beth is covering, and you roll two dice for your life. In development.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dice with Beth">
+<meta property="og:description" content="Death is inevitable. Beth is negotiable. A dark comedy in development for iPhone.">
+<meta property="og:url" content="https://retrospectgames.co.uk/dice-with-beth/">
+<meta property="og:image" content="https://retrospectgames.co.uk/assets/games/beth.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://retrospectgames.co.uk/dice-with-beth/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="beth.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <a class="studio" href="/" aria-label="Retro Spect"></a>
+  <nav aria-label="Sections"><a href="#limbo">Limbo</a><a href="#playing">Playing</a><a href="/diary/">Diary</a></nav>
+</header>
+
+<main id="main">
+
+  <!-- The phone shows the game's own welcome screen; Beth in it is filmed from the game's scene by Scripts/film-beth.mjs -->
+  <section class="room" id="top" aria-label="Dice with Beth">
+    <div class="seat">
+      <div class="phone"><div class="screen">
+        <picture class="round"><source type="image/avif" srcset="assets/screen.avif"><img src="assets/screen.jpg" width="1380" height="3000" alt=""></picture>
+        <picture class="round name" aria-hidden="true"><source type="image/avif" srcset="assets/screen.avif"><img src="assets/screen.jpg" width="1380" height="3000" alt=""></picture>
+        <div class="beth" data-beth>
+          <picture><source type="image/avif" srcset="assets/beth-still.avif"><img src="assets/beth-still.jpg" width="960" height="1372" alt="Beth, a hooded skeleton, sits at a candlelit table with two dice on it, a scythe against the chair. All of it is drawn in letters."></picture>
+          <video class="wakes" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="assets/beth-wakes-hevc.mp4" type='video/mp4; codecs="hvc1"'><source src="assets/beth-wakes.mp4" type="video/mp4"></video>
+          <video class="sits" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"><source src="assets/beth-sits-hevc.mp4" type='video/mp4; codecs="hvc1"'><source src="assets/beth-sits.mp4" type="video/mp4"></video>
+          <p class="says early" aria-hidden="true">You’re early</p>
+          <p class="says gown" aria-hidden="true">...excuse the dressing gown.</p>
+        </div>
+        <a class="take" href="#limbo" aria-label="Take a seat"></a>
+      </div></div>
+      <div class="words">
+        <h1>Dice with Beth</h1>
+        <p class="line"><span>Death is inevitable.</span> <span>Beth is negotiable.</span></p>
+        <p class="lede">You’ve died, and Death’s on holiday in Hull. Beth is covering, isn’t supposed to bargain with anyone, and has two dice.</p>
+        <p class="fine">A dark comedy, in development for iPhone. <button type="button" class="still" data-still hidden>Hold still, Beth</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Limbo -->
+  <section class="chapter" id="limbo">
+    <div class="pair">
+      <picture><source type="image/avif" srcset="assets/beth-limbo-hall.avif"><img src="assets/beth-limbo-hall.jpg" width="965" height="725" loading="lazy" alt="A ruined stone hall with torches on its columns, star banners and two dark archways, drawn in letters."></picture>
+      <div>
+        <p class="kicker">Limbo</p>
+        <h2>It changes every day</h2>
+        <p>Limbo is laid out differently each time you play. Wherever the way divides there are two doors, and each has a number to reach. One way is lit. The other is the dangerous one.</p>
+        <blockquote>“I can’t just hoover a hallway that changes each day!”</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Playing -->
+  <section class="chapter" id="playing">
+    <div class="column">
+      <p class="kicker">Playing</p>
+      <h2>Your life is the two dice on the table</h2>
+    </div>
+    <ul class="cards">
+      <li><picture><source type="image/avif" srcset="assets/beth-limbo.avif"><img src="assets/beth-limbo.jpg" width="965" height="725" loading="lazy" alt="Two ways on in a torchlit passage, one marked 6 and the other 8."></picture>
+        <p><strong>Pick a door.</strong> The safe one pays nothing. The dangerous one can win back what you’ve lost.</p></li>
+      <li><picture><source type="image/avif" srcset="assets/beth-bones.avif"><img src="assets/beth-bones.jpg" width="965" height="725" loading="lazy" alt="Beth asks for an eight. Two worn dice are laid out face by face, with the odds beside them, above a button: Roll the dice."></picture>
+        <p><strong>Roll for it.</strong> Two dice hold 42 pips, and those pips are your life. Fall short, and the dice pay the difference.</p></li>
+      <li><picture><source type="image/avif" srcset="assets/beth-cards.avif"><img src="assets/beth-cards.jpg" width="965" height="725" loading="lazy" alt="Beth deals three tarot cards. The middle one is turned over: the Sun."></picture>
+        <p><strong>Play a card.</strong> Beth deals tarot. Some of the cards are kinder than others.</p></li>
+    </ul>
+    <div class="column">
+      <dl>
+        <div><dt>The drawing</dt><dd>Everything is made of letters and symbols: Beth, the candle and every stone in the walls. They move, and they catch the light.</dd></div>
+        <div><dt>The dice</dt><dd>They’re bone, and they wear out. A face that has paid rolls lower from then on.</dd></div>
+        <div><dt>Is it scary?</dt><dd>It’s dark, but it’s a comedy. The worst has already happened to you.</dd></div>
+        <div><dt>When?</dt><dd>It’s in development for iPhone. The <a href="/diary/">development diary</a> says how it’s coming along.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer><p>© <a href="/">Retro Spect</a> 2026</p></footer>
+<script src="beth.js" defer></script>
+</body>
+</html>

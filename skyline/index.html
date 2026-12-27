@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Skyline — a story told from the top floor</title>
+  <meta name="description" content="Skyline is a story game for iPhone and iPad. You own the penthouse, the block thinks you’re a snob, and something enormous has arrived outside. Nobody dares leave. Get to know the neighbours.">
+  <meta name="theme-color" content="#1B2224">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Skyline — a story told from the top floor">
+  <meta property="og:description" content="The first morning the trains stop, a woman three floors down rings to ask if you can see her cat.">
+  <meta property="og:site_name" content="Skyline">
+  <meta property="og:image" content="https://retrospectgames.co.uk/skyline/assets/og.jpg">
+  <meta property="og:url" content="https://retrospectgames.co.uk/skyline/">
+  <link rel="canonical" href="https://retrospectgames.co.uk/skyline/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the story</a>
+
+  <header class="bar">
+    <a class="studio" href="/" aria-label="Retro Spect"></a>
+    <a class="bar-name" href="#top" aria-label="Skyline, back to the top">Skyline</a>
+    <nav aria-label="Sections">
+      <a href="#day-one">Day one</a>
+      <a href="#block">The block</a>
+      <a href="#outside">Outside</a>
+      <a href="#playing">Playing</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- The penthouse, first thing on Monday -->
+    <section class="window" id="top" aria-label="Skyline">
+      <!-- Her painting, with the television's light from the app's welcome screen (Skyline/Television.swift) laid over it in the painting's own pixels. -->
+      <svg class="window-painting" viewBox="0 0 1402 1122" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="The penthouse at sunrise: tall windows over a brick viaduct with a train stopped on it, tower blocks behind, and an old television on a sideboard, flickering.">
+        <defs>
+          <clipPath id="tv-glass"><path d="M1165 579Q1218 574 1268 583Q1273 584 1273 589Q1276 630 1273 674Q1272 681 1266 681Q1212 681 1166 674Q1160 673 1159 665Q1155 626 1160 587Q1160 580 1165 579Z"/></clipPath>
+          <radialGradient id="tv-spill" cx="1217" cy="632" r="190" gradientUnits="userSpaceOnUse"><stop offset=".21" stop-color="#FFB48A" stop-opacity=".26"/><stop offset="1" stop-color="#FFB48A" stop-opacity="0"/></radialGradient>
+          <linearGradient id="tv-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <image href="assets/paintings/penthouse-morning.jpg" width="1402" height="1122"/>
+        <g class="tv" aria-hidden="true">
+          <circle class="tv-spill" cx="1217" cy="632" r="190" fill="url(#tv-spill)" opacity="0"/>
+          <g clip-path="url(#tv-glass)">
+            <rect class="tv-dark" x="1150" y="570" width="134" height="120" fill="#000" opacity="0"/>
+            <rect class="tv-light" x="1150" y="570" width="134" height="120" fill="#FFEFE2" opacity="0"/>
+            <rect class="tv-band" x="1150" y="546" width="134" height="28" fill="url(#tv-band)" opacity="0"/>
+          </g>
+        </g>
+      </svg>
+      <div class="window-labels" aria-hidden="true"><span>Penthouse</span><span>Day 1 · 07.22</span></div>
+      <div class="window-words">
+        <p class="caption window-caption"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>The river, and a few birds.</p>
+        <p class="kicker">A story told from the top floor</p>
+        <h1 class="logo" aria-label="Skyline, episode 1">
+          <svg class="letters" viewBox="-16 26 356 76" aria-hidden="true" focusable="false">
+            <!-- EPISODE 1 runs up the left side, exactly as tall as the capitals (y 28.8 to 100), as in the app. -->
+            <text class="episode" transform="translate(-5.5 100) rotate(-90)" textLength="71.2" lengthAdjust="spacing">EPISODE 1</text>
+            <path class="letter" style="--i:0" d="M37.8 49.3L27.6 49.3L27.6 47.0Q27.6 43.5 26.0 40.9Q24.3 38.4 20.4 38.4Q18.3 38.4 17.0 39.2Q15.7 40.0 14.9 41.2Q14.1 42.5 13.8 44.1Q13.5 45.8 13.5 47.6Q13.5 49.7 13.7 51.1Q13.8 52.5 14.4 53.6Q15.0 54.7 16.2 55.5Q17.3 56.3 19.3 57.1L27.1 60.2Q30.5 61.5 32.6 63.2Q34.7 65.0 35.9 67.3Q37.0 69.7 37.4 72.8Q37.8 75.8 37.8 79.7Q37.8 84.2 36.9 88.0Q36.0 91.9 34.0 94.6Q31.9 97.4 28.5 99.0Q25.1 100.6 20.2 100.6Q16.5 100.6 13.3 99.3Q10.1 98.0 7.8 95.7Q5.5 93.4 4.2 90.3Q2.8 87.3 2.8 83.7L2.8 79.9L13.0 79.9L13.0 83.1Q13.0 85.9 14.7 88.2Q16.3 90.4 20.2 90.4Q22.8 90.4 24.2 89.7Q25.7 88.9 26.5 87.5Q27.3 86.1 27.5 84.2Q27.6 82.2 27.6 79.8Q27.6 77.0 27.4 75.2Q27.2 73.4 26.6 72.3Q25.9 71.2 24.8 70.5Q23.6 69.8 21.7 69.0L14.4 66.0Q7.8 63.3 5.6 58.8Q3.3 54.4 3.3 47.7Q3.3 43.7 4.4 40.1Q5.5 36.5 7.7 33.9Q9.8 31.3 13.1 29.8Q16.3 28.2 20.8 28.2Q24.6 28.2 27.8 29.6Q30.9 31.0 33.2 33.3Q37.8 38.1 37.8 44.3Z"/>
+            <path class="letter" style="--i:1" d="M45.4 100.0L45.4 28.8L55.6 28.8L55.6 61.3L55.8 61.3L70.7 28.8L80.9 28.8L67.0 57.3L83.5 100.0L72.7 100.0L61.1 68.4L55.6 78.7L55.6 100.0Z"/>
+            <path class="letter" style="--i:2" d="M97.5 100.0L97.5 69.9L83.5 28.8L94.3 28.8L102.5 57.1L102.7 57.1L110.9 28.8L121.7 28.8L107.7 69.9L107.7 100.0Z"/>
+            <path class="letter" style="--i:3" d="M126.8 100.0L126.8 28.8L137.0 28.8L137.0 89.8L157.2 89.8L157.2 100.0Z"/>
+            <path class="letter" style="--i:4" d="M164.1 100.0L164.1 28.8L174.3 28.8L174.3 100.0Z"/>
+            <path class="letter" style="--i:5" d="M183.8 100.0L183.8 28.8L193.6 28.8L209.0 71.7L209.2 71.7L209.2 28.8L219.4 28.8L219.4 100.0L209.8 100.0L194.2 57.2L194.0 57.2L194.0 100.0Z"/>
+            <path class="letter" style="--i:6" d="M228.6 100.0L228.6 28.8L259.0 28.8L259.0 38.4L238.8 38.4L238.8 59.3L256.4 59.3L256.4 68.9L238.8 68.9L238.8 89.8L259.0 89.8L259.0 100.0Z"/>
+          </svg>
+        </h1>
+        <p class="lede">The first morning the trains stop, a woman three floors down rings to ask if you can see her cat.</p>
+        <div class="actions">
+          <span class="store" aria-label="Coming soon to the App Store"><small>Coming soon to the</small>App Store</span>
+          <a class="down" href="#day-one">Read the first page<span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="fine">A story game for iPhone and iPad.</p>
+      </div>
+    </section>
+
+    <!-- Day one -->
+    <section class="chapter" id="day-one">
+      <div class="column">
+        <p class="kicker">Day one</p>
+        <h2 class="title">The 7.10</h2>
+        <div class="story">
+          <p>The first thing wrong with the train is how long you can see the same man eating his breakfast.</p>
+          <p>Usually the 7.10 crosses the viaduct in the time it takes the kettle to boil. This morning you’ve made tea, burnt your toast and opened a window, and there he is, still scraping yoghurt from the bottom of the pot.</p>
+          <p>Your good teaspoon has gone missing. You stir your tea with a fork.</p>
+        </div>
+
+        <figure class="speaker" id="intercom">
+          <div class="speaker-head">
+            <img src="assets/people/betty.jpg" width="320" height="320" alt="Betty: grey curls, glasses on a chain, a red cardigan.">
+            <div>
+              <p class="via">Intercom</p>
+              <p class="who">Betty</p>
+              <p class="floor">First floor</p>
+            </div>
+          </div>
+          <blockquote class="quote" data-quote>“Is that the penthouse? It’s Betty, on the first. Who am I talking to, love?”</blockquote>
+          <p class="aside" data-aside>Whatever you tell her now, she’ll tell everyone else.</p>
+          <form class="choices" data-choices hidden>
+            <label class="name-field">
+              <span>Your name</span>
+              <input name="name" autocomplete="off" maxlength="24" placeholder="Type it here" spellcheck="false">
+            </label>
+            <button type="submit" name="give" value="name">Tell her your name<span aria-hidden="true">↗</span></button>
+            <button type="submit" name="give" value="penthouse">“Penthouse will do.”<span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="choices-note" data-note role="status" hidden>Your name stays on this page. It isn’t sent anywhere.</p>
+        </figure>
+
+        <div class="story after">
+          <p>You own the penthouse. In a year you’ve never said more than hello on the stairs, and the block has decided you’re a snob.</p>
+          <p>After lunch the river goes out. The local news has been saying the same thing all morning, and the man on the first floor has noticed. By the next morning there’s something in the fog over the town, and it’s bigger than the buildings.</p>
+          <p>Nobody dares go outside. The phones are out. The water won’t last. All you’ve got are the people on the stairs below you, and none of them are sure about you yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Going down the stairs -->
+    <section class="block" id="block" aria-labelledby="block-title">
+      <div class="column">
+        <p class="kicker">The block</p>
+        <h2 class="title" id="block-title">Five floors</h2>
+        <p class="intro">Everyone you’ll need is on the stairs below you. They open their doors a little further each time they trust you a little more.</p>
+      </div>
+
+      <ol class="floors" reversed>
+        <li class="floor-roof">
+          <p class="floor-name">The roof</p>
+          <p class="floor-note">Nobody goes up.</p>
+        </li>
+        <li class="floor-you">
+          <p class="floor-name">Fourth floor <span>· Penthouse</span></p>
+          <p class="floor-note">You. The whole floor, and the biggest windows in the building.</p>
+        </li>
+        <li>
+          <p class="floor-name">Third floor</p>
+          <div class="doors">
+            <div class="neighbour">
+              <img class="face" src="assets/people/gregg.jpg" width="320" height="320" loading="lazy" alt="Gregg">
+              <h3>Gregg</h3>
+              <p class="line">Sells things. Whatever you were talking about, it’s about him now.</p>
+            </div>
+            <div class="neighbour">
+              <img class="face" src="assets/people/hope.jpg" width="320" height="320" loading="lazy" alt="Hope">
+              <h3>Hope</h3>
+              <p class="line">At college. Lives with her mum, Jean, the caretaker, who went out for milk on Monday.</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <p class="floor-name">Second floor</p>
+          <div class="doors">
+            <div class="neighbour">
+              <img class="face" src="assets/people/kala.jpg" width="320" height="320" loading="lazy" alt="Kala">
+              <h3>Kala</h3>
+              <p class="line">Makes things. Keeps pins in her collar and her sleeves rolled up.</p>
+            </div>
+            <div class="neighbour">
+              <img class="face" src="assets/people/chad.jpg" width="320" height="320" loading="lazy" alt="Chad">
+              <h3>Chad</h3>
+              <p class="line">Lifts things, and drops them. Max lives underneath, and keeps a tally.</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <p class="floor-name">First floor</p>
+          <div class="doors">
+            <div class="neighbour">
+              <img class="face" src="assets/people/betty.jpg" width="320" height="320" loading="lazy" alt="Betty">
+              <h3>Betty</h3>
+              <p class="line">Rang your buzzer to ask about her cat. Says it’ll all blow over.</p>
+            </div>
+            <div class="neighbour">
+              <img class="face" src="assets/people/max.jpg" width="320" height="320" loading="lazy" alt="Max">
+              <h3>Max</h3>
+              <p class="line">Doesn’t like company. Listens to your television down the intercom.</p>
+            </div>
+          </div>
+        </li>
+        <li class="floor-ground">
+          <p class="floor-name">Ground floor <span>· Lobby</span></p>
+          <img src="assets/paintings/lobby.jpg" width="1535" height="1024" loading="lazy" alt="The lobby: a concierge’s desk with a lamp, a row of brass letterboxes, a painting of a canal, a door marked Utility, and a glass front onto the street.">
+          <p class="floor-note">Jean’s desk, the letterboxes, and a glass front onto the street. Nobody lives down here, and nobody likes to stand in it for long.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Outside -->
+    <section class="outside" id="outside" aria-labelledby="outside-title">
+      <div class="outside-picture">
+        <img src="assets/paintings/cranes.jpg" width="1402" height="1122" loading="lazy" alt="The penthouse window on the second morning: fog behind the viaduct, the train still stopped, and two tall grey shapes like cranes bending over the town.">
+        <div class="fog" aria-hidden="true"></div>
+        <div class="window-labels" aria-hidden="true"><span>Penthouse</span><span>Day 2 · 11.20</span></div>
+        <p class="caption"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Something enormous, breathing.</p>
+      </div>
+      <div class="column">
+        <p class="kicker">Outside</p>
+        <h2 class="title" id="outside-title">Two cranes</h2>
+        <blockquote class="quote">You’re looking straight at the cranes when they bend.</blockquote>
+        <p>Nobody knows what they are, or what they want. You only ever see a part of one, through the fog, through the glass, for as long as you can stand to look.</p>
+      </div>
+    </section>
+
+    <!-- Playing -->
+    <section class="playing" id="playing" aria-labelledby="playing-title">
+      <div class="column">
+        <p class="kicker">Playing</p>
+        <h2 class="title" id="playing-title">One week, one page at a time</h2>
+      </div>
+      <ul class="phones">
+        <li>
+          <img src="assets/shots/d1_max.jpg" width="600" height="1304" loading="lazy" alt="Max on the intercom on the first morning: “You’ve got the local news on, I can hear it. Did she just sneeze twice?” Below, a choice: Stay on. We’ll count it together.">
+          <p><strong>Choose what you say.</strong> The story remembers, and so do they.</p>
+        </li>
+        <li>
+          <img src="assets/shots/d1_supper.jpg" width="600" height="1304" loading="lazy" alt="Supper with Betty on the first evening: “It’ll be the council. It’ll all blow over by the weekend, you watch.”">
+          <p><strong>Get to know them.</strong> Go to their doors, sit at their tables, find out what they’re not saying.</p>
+        </li>
+        <li>
+          <img src="assets/shots/d2_hand.jpg" width="600" height="1304" loading="lazy" alt="Day two, 11.22: fog over the viaduct and something huge reaching down through it. A caption reads: Something enormous, breathing.">
+          <p><strong>Listen.</strong> The story’s sounds all have captions, and the pictures breathe.</p>
+        </li>
+        <li>
+          <img src="assets/shots/title.jpg" width="600" height="1304" loading="lazy" alt="The Skyline welcome screen over the penthouse at sunrise, with Carry on where you left off, Go back to an earlier day, and Start from the first morning.">
+          <p><strong>Take your time.</strong> Carry on where you left off, or go back to an earlier day and choose differently.</p>
+        </li>
+      </ul>
+      <div class="column">
+        <dl class="facts">
+          <div><dt>How long</dt><dd>About 18,000 words, written for reading on a phone. You won’t see all of it the first time.</dd></div>
+          <div><dt>Endings</dt><dd>More than one way for the week to end.</dd></div>
+          <div><dt>Is it scary?</dt><dd>It’s tense, and people are taken. Nothing is gory.</dd></div>
+          <div><dt>Your phone</dt><dd>No internet needed, no account, no ads. Nothing about you leaves your phone.</dd></div>
+          <div><dt>Reading</dt><dd>The story text follows your text size. Every sound in the story has a caption. With Reduce Motion on, the pictures keep still.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name">Skyline <span>Episode 1</span></p>
+    <p>Coming soon to the App Store, for iPhone and iPad.</p>
+    <nav aria-label="More"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+    <p class="fine">© <a href="https://retrospectgames.co.uk/">Retro Spect</a> 2026</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

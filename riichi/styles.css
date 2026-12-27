@@ -49,7 +49,18 @@ p { margin: 0 0 1em; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 16px clamp(16px, 3vw, 32px);
 }
-.home-bar { justify-content: flex-end; }
+.bar { gap: 12px; }
+.bar .home { margin-right: auto; min-width: 0; }
+.bar .home img { object-fit: contain; object-position: left center; }
+/* the Retro Spect logo, back to the home page: painted in this page's own colour */
+.studio { display: block; flex: none; }
+.studio::before { content: ""; display: block; width: 170px; height: 38px; background: currentColor; forced-color-adjust: none; -webkit-mask: url("assets/retro-spect.svg") left center / contain no-repeat; mask: url("assets/retro-spect.svg") left center / contain no-repeat; transition: transform .2s; }
+.studio:hover::before { transform: scale(1.04); }
+@media (max-width: 640px) { .studio::before { width: 34px; height: 34px; -webkit-mask: url("assets/retro-spect-mark.svg") left center / contain no-repeat; mask: url("assets/retro-spect-mark.svg") left center / contain no-repeat; } }
+@media (prefers-reduced-motion: reduce) { .studio::before { transition: none; } .studio:hover::before { transform: none; } }
+.studio { color: var(--cream); background: var(--navy); padding: 5px 16px 5px 6px; border-radius: 999px; border: 2px solid rgba(255,241,212,0.25); }
+.studio:hover, .studio:focus-visible { background: var(--ink); border-color: var(--cream); }
+@media (max-width: 640px) { .studio { padding: 3px; } }
 .bar .home img { height: 44px; width: auto; filter: drop-shadow(0 3px 0 rgba(0,0,0,0.15)); }
 .bar nav { display: flex; gap: 8px; }
 .pill {
