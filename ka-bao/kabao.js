@@ -29,8 +29,10 @@
     Object.keys(seeds).forEach(function (k) { var x = seeds[k].x; if (x < from - TILE || x > to + TILE) { seeds[k].el.remove(); delete seeds[k]; } });
   }
   // a tap or a click: everyone who has joined in jumps, the ones behind a moment later
-  function jump() { if (stopped || !running) return; all.forEach(function (b) { if (b.joined) setTimeout(function () { b.rise = 620; }, Math.min(240, Math.abs(bao.x - b.x) * .7)); }); pull(bao, "whee", .7); if (!shouts.some(function (s) { return s.b === bao; })) shout(bao, "Ka-Bao!"); }
-  function shout(b, says) { var e = document.createElement("div"); e.className = "shout"; e.textContent = says || b.who.charAt(0).toUpperCase() + b.who.slice(1) + "!"; things.appendChild(e); shouts.push({ el: e, b: b, till: clock + 1.4 }); }
+  function jump() { if (stopped || !running) return; all.forEach(function (b) { if (b.joined) setTimeout(function () { b.rise = 620; }, Math.min(240, Math.abs(bao.x - b.x) * .7)); }); pull(bao, "whee", .7); if (!shouts.some(function (s) { return s.b === bao; })) shout(bao, "ui-logo.webp"); }
+  // one word at a time, as in the game
+  ["name-blossom.svg", "name-matcha.svg", "name-sumi.svg"].forEach(function (f) { new Image().src = "assets/" + f; });
+  function shout(b, file) { shouts.forEach(function (s) { s.el.remove(); }); shouts = []; var e = document.createElement("img"); e.className = "shout"; e.alt = ""; e.src = "assets/" + (file || "name-" + b.who + ".svg"); things.appendChild(e); shouts.push({ el: e, b: b, till: clock + 1.4 }); }
 
   // ---- rolling: the pull of a leaning world along the slope under each bun
   var clock = 0, lean = 0, want = 0, eye = bao.x, shouts = [], idle = 0, WAY = Math.PI / 180;
@@ -68,6 +70,7 @@
   var planes = $$("[data-valley] .plane").map(function (e) { return { el: e, speed: +e.dataset.speed, wide: e.classList.contains("trail") ? 1.6 : 2 }; }), S, W, H, side, u;
   function measure() { side = hero.clientWidth * .06; W = hero.clientWidth + side * 2; H = hero.clientHeight; S = H / 1.03; u = S / 887; all.forEach(function (b) { var w = b.r * 512 / 190 * u; b.w = w; b.el.style.width = b.el.style.height = w + "px"; b.shade.style.width = b.r * 2 * u + "px"; b.shade.style.height = b.r * .34 * u + "px"; }); }
   function put(e, x, y, more) { e.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)" + (more || ""); }
+  var box = $("[data-try]");
   function draw() {
     var stand = W > 900 ? .6 : .5, left = eye - W * stand / u;                                           // the board x at the valley's left edge
     planes.forEach(function (p) { var wide = p.wide * S, off = ((left * p.speed * u % wide) + wide) % wide; p.el.style.transform = "translate3d(" + (-off).toFixed(1) + "px,0,0)"; });
@@ -79,7 +82,10 @@
     });
     var sw = 44 * u, sh = 64 * u;
     Object.keys(seeds).forEach(function (k) { var s = seeds[k]; if (s.got) return; s.el.style.width = sw + "px"; s.el.style.height = sh + "px"; put(s.el, (s.x - left) * u - sw / 2, H - (high(s.x) + 74) * u - sh / 2 + Math.sin(clock * 3 + s.x) * 3); });
-    shouts = shouts.filter(function (s) { if (clock > s.till) { s.el.remove(); return false; } put(s.el, (s.b.x - left) * u - s.el.offsetWidth / 2, H - (high(s.b.x) + s.b.up + 175) * u); return true; });
+    shouts = shouts.filter(function (s) { if (clock > s.till) { s.el.remove(); return false; } var w = s.el.offsetWidth, h = s.el.offsetHeight, x = (s.b.x - left) * u - w / 2, foot = high(s.b.x) + s.b.up;
+      // no room over a high jump, between the bun and the cream box: the word goes under the bun instead
+      if (s.low === undefined && w) s.low = H - (high(s.b.x) + (s.b === bao ? 101 : 0) + 118) * u - h < box.offsetTop + box.offsetHeight && x < box.offsetLeft + box.offsetWidth + side && x + w > box.offsetLeft + side;
+      put(s.el, x, s.low ? H - foot * u + 6 : H - (foot + 118) * u - h); return true; });
     valley.style.transform = "rotate(" + (lean * 2.6).toFixed(2) + "deg)";
   }
   function gather() { Object.keys(seeds).forEach(function (k) { var s = seeds[k]; if (!s.got && all.some(function (b) { return b.joined && b.up < 120 && Math.abs(b.x - s.x) < b.r + 14; })) { s.got = true; s.el.classList.add("got"); count++; tally.textContent = ("0" + count).slice(-2 - (count > 99)); } }); }

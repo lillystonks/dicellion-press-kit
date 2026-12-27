@@ -30,7 +30,7 @@ h2 { font: 400 clamp(1.7rem, 3.4vw, 2.6rem)/1.15 var(--round); color: var(--crea
 .things > * { position: absolute; left: 0; top: 0; will-change: transform; } .bun img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .things .bun { transform-origin: 50% 56.6%; } .things .shade { background: url(assets/fx-shadow.webp) center / 100% 100%; }
 .things .seed { background: url(assets/prop-seed.webp) center / contain no-repeat; } .things .seed.got { transition: opacity .25s, scale .25s; opacity: 0; scale: 1.7; }
-.things .shout { padding: .28em .9em .34em; border: 4px solid var(--cream); border-radius: 99px; background: var(--red); color: var(--cream); font: 400 1.4rem/1.1 var(--round); box-shadow: 0 5px 0 var(--ground); animation: pop .3s cubic-bezier(.3, 1.8, .5, 1); }
+.things .shout { width: auto; height: clamp(84px, 11svh, 120px); animation: pop .3s cubic-bezier(.3, 1.8, .5, 1); }
 @keyframes pop { from { scale: .3; opacity: 0; } }
 .words { width: min(1160px, 100%); margin: 0 auto; padding: calc(72px + 1.5svh) 24px 0; pointer-events: none; } .words > * { width: fit-content; } .try > button { pointer-events: auto; }
 h1 img { width: min(74vw, calc(var(--s) * .5), 460px); height: auto; margin-left: -8px; }
