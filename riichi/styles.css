@@ -103,13 +103,18 @@ p { margin: 0 0 1em; }
 .hero-copy .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; align-items: center; }
 .hero-cat { align-self: end; justify-self: center; position: relative; z-index: 2; --s: min(430px, 40vw); }
 
-/* the felt the cats stand behind: a straight rim, then the table */
-.felt-edge {
-  position: relative; z-index: 3;
-  height: 22px; margin-top: -1px;
-  background: var(--navy);
-  box-shadow: inset 0 -4px 0 rgba(0,0,0,0.25);
+/* The table the hero's cat stands behind: the app's painted board, drawn over the top of the green.
+   Its rim, sloping corners and light line are measured on the app's iPad scene; --b is their scale. */
+.felt-edge { height: 0; }
+.board { position: relative; z-index: 1; --b: 0.5px; }
+.board::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: calc(290 * var(--b)); pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 290'%3E%3Cpath fill='%23181853' d='M0 0H152Q104.8 1 80 40L0 166z'/%3E%3Cpath fill='%23159d98' d='M0 165L80 39Q104.8 0 150 0H200V8H150Q104.8 8 80 47L0 173z'/%3E%3Cpath fill='%23007d76' d='M0 172L80 46Q104.8 7 150 7H200V29H150Q104.8 29 80 68L0 194z'/%3E%3Cpath fill='%23004446' d='M0 193L80 67Q104.8 28 150 28H200V48H150Q104.8 48 80 87L0 213z'/%3E%3Cpath fill='%234abba7' d='M0 274L120 99Q146.6 60 185 60H200V68H185Q150.3 68 120 112L0 287z'/%3E%3C/svg%3E") left top / calc(200 * var(--b)) 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 290'%3E%3Cg transform='matrix(-1 0 0 1 200 0)'%3E%3Cpath fill='%23181853' d='M0 0H152Q104.8 1 80 40L0 166z'/%3E%3Cpath fill='%23159d98' d='M0 165L80 39Q104.8 0 150 0H200V8H150Q104.8 8 80 47L0 173z'/%3E%3Cpath fill='%23007d76' d='M0 172L80 46Q104.8 7 150 7H200V29H150Q104.8 29 80 68L0 194z'/%3E%3Cpath fill='%23004446' d='M0 193L80 67Q104.8 28 150 28H200V48H150Q104.8 48 80 87L0 213z'/%3E%3Cpath fill='%234abba7' d='M0 274L120 99Q146.6 60 185 60H200V68H185Q150.3 68 120 112L0 287z'/%3E%3C/g%3E%3C/svg%3E") right top / calc(200 * var(--b)) 100% no-repeat,
+    linear-gradient(#159d98 calc(7 * var(--b)), #007d76 0 calc(28 * var(--b)), #004446 0 calc(48 * var(--b)), transparent 0 calc(60 * var(--b)), #4abba7 0 calc(68 * var(--b)), transparent 0) center top / calc(100% - 390 * var(--b)) 100% no-repeat;
 }
+.board > .wrap { position: relative; }
 .felt {
   background:
     radial-gradient(120% 90% at 50% 0%, var(--felt-light) 0%, var(--felt) 45%, var(--felt-shadow) 100%);
@@ -172,6 +177,13 @@ section { padding: clamp(64px, 9vw, 110px) 0; }
   font-family: var(--round); font-weight: 800; font-size: 16px; padding: 7px 15px; border-radius: 999px;
   background: rgba(20,19,65,0.55); color: var(--cream); border: 2px solid rgba(255,241,212,0.3);
 }
+
+/* the achievements: Game Center's round badges */
+.badges { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 14px; }
+.badges li { flex: 0 0 138px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.badges img { width: 92px; height: 92px; border-radius: 50%; box-shadow: 0 5px 0 rgba(20,19,65,0.18); }
+.badges span { font-family: var(--round); font-weight: 800; font-size: 15px; line-height: 1.25; max-width: 9.5em; text-wrap: balance; overflow-wrap: break-word; }
+.badges-soon { margin-top: 24px; }
 
 /* the cats */
 .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 48px; }
@@ -293,6 +305,11 @@ footer .brand img { width: 44px; height: 44px; border-radius: 11px; }
   .hero-copy .lead { margin-left: auto; margin-right: auto; }
   .hero-copy .cta { justify-content: center; }
   .hero-cat { --s: min(320px, 78vw); }
+  .board { --b: 0.32px; }
+  .badges { gap: 22px 8px; }
+  .badges li { flex-basis: min(130px, calc((100% - 16px) / 3)); }
+  .badges img { width: 74px; height: 74px; }
+  .badges span { font-size: 14px; }
   .soon { font-size: 16px; padding: 11px 18px; }
   .btn { font-size: 18px; padding: 13px 24px 12px; }
   .chip { font-size: 14px; padding: 6px 12px; }
