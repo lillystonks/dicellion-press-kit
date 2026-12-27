@@ -23,16 +23,21 @@ body:has([data-g="riichi"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { 
 body:has([data-g="skyline"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #B9552A; }
 body:has([data-g="beth"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #000; }
 body:has([data-g="tokyo"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #CC3A27; }
+body:has([data-g="kabao"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #4F7A0F; }
 
-/* as many across as fit, so the next game simply joins the end */
-.games ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 204px), 1fr)); gap: 56px clamp(24px, 2.6vw, 40px); }
+/* six across, or two rows of three on a tablet; the next game simply joins the end */
+.games ul { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 56px clamp(22px, 2.2vw, 32px); }
 .games a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; } .cover { display: block; position: relative; transition: transform .3s cubic-bezier(.2, .8, .3, 1); }
 .cover img { width: 100%; height: auto; border-radius: 10px; } .games a:hover .cover { transform: translateY(-8px); }
-.tag { position: absolute; left: -10px; bottom: -14px; padding: 9px 20px 11px 18px; background: var(--tag); color: #572143; font-weight: 700; font-size: 1.22rem; line-height: 1.1; border-radius: 0 999px 999px 0; box-shadow: 0 5px 14px #57214340; }
-.tag::before { content: ""; position: absolute; left: 0; top: 100%; border: 5px solid; border-color: #B98508 #B98508 transparent transparent; }
+.tag { position: absolute; left: -8px; bottom: -12px; padding: 6px 14px 8px 13px; background: var(--tag); color: #572143; font-weight: 700; font-size: .95rem; line-height: 1.1; border-radius: 0 999px 999px 0; box-shadow: 0 5px 14px #57214340; }
+.tag::before { content: ""; position: absolute; left: 0; top: 100%; border: 4px solid; border-color: #B98508 #B98508 transparent transparent; }
 .tag.out { background: #14766D; color: #fff; } .tag.soon { background: #C4122B; color: #fff; } .tag.soon::before { border-color: #6E0817 #6E0817 transparent transparent; } .tag.out::before { border-color: #0A4540 #0A4540 transparent transparent; }
 .games b { display: block; margin-top: 32px; font-size: 1.6rem; line-height: 1.2; color: var(--deep); } .line { display: block; margin-top: 6px; line-height: 1.5; font-size: 1.05rem; }
-.runs { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: auto; padding-top: 14px; color: var(--deep); font-size: 1rem; font-weight: 600; line-height: 1.2; } .runs > span { display: inline-flex; align-items: center; gap: 7px; } .runs svg { width: 26px; height: 26px; flex: none; }
+@media (min-width: 1101px) { .games b { font-size: 1.45rem; } }
+@media (max-width: 1100px) { .games ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 32px; } }
+/* what it runs on: always one line, sized by the width of the cover above it */
+.games li { container-type: inline-size; }
+.runs { display: flex; gap: .7em; margin-top: auto; padding-top: 14px; color: var(--deep); font-size: min(.95rem, 9cqw); font-weight: 600; line-height: 1.2; white-space: nowrap; } .runs > span { display: inline-flex; align-items: center; gap: .3em; } .runs svg { width: 1.4em; height: 1.4em; flex: none; } 
 
 .diary { background: var(--pale); margin-top: clamp(72px, 8vw, 120px); padding-block: clamp(56px, 6.5vw, 96px); } .diary.alone { margin-top: 36px; min-height: 70vh; }
 .diary h2, .diary h1 { font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 700; letter-spacing: -.02em; }
@@ -84,8 +89,9 @@ figcaption { padding: 13px 8px 4px; text-align: center; text-wrap: balance; font
   .play { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 8px; } .play a { width: auto; font-size: .92rem; gap: 9px; } .play img { width: 64px; height: 64px; border-radius: 15px; } .play li:first-child a { margin-left: 0; } .apps ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; width: 100%; } .small { flex-wrap: nowrap; }
   .top { padding-top: 20px; } .wordmark { width: 132px; } .top nav { gap: 18px; font-size: 1rem; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 26px; } .logo { width: 208px; }
-  .games ul { grid-template-columns: 1fr 1fr; gap: 36px 20px; } .tag { font-size: .95rem; padding: 7px 13px 8px 12px; left: -7px; bottom: -12px; } .tag::before { border-width: 3.5px; }
-  .games b { font-size: 1.25rem; margin-top: 26px; } .line { font-size: .98rem; } .runs { gap: 6px 12px; padding-top: 10px; font-size: .95rem; } .runs > span { gap: 5px; } .runs svg { width: 22px; height: 22px; }
+  .games ul { grid-template-columns: 1fr 1fr; gap: 36px 20px; } .tag { font-size: .85rem; padding: 5px 11px 6px 10px; left: -7px; bottom: -10px; } .tag::before { border-width: 3.5px; }
+  .games b { font-size: 1.25rem; margin-top: 26px; } .line { font-size: .98rem; } .runs { padding-top: 10px; }
   .item.solo:has(figure) { grid-template-columns: minmax(0, 1fr); gap: 0; } .item.solo .words { margin-top: 20px; } .diary h3 { font-size: 1.1rem; } .icons img { width: 46px; height: 46px; } .items { justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cover, .hero, .hero h1, .icons a, .play img { transition: none; } .games a:hover .cover, .icons a:hover { transform: none; } }
+@media (max-width: 370px) { .wordmark { width: 104px; } .top { gap: 12px; } .top nav { gap: 13px; font-size: .92rem; } }

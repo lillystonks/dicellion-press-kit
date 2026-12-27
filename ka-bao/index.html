@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ka-Bao! Tip your phone and the buns go rolling</title>
+<meta name="description" content="Tilt your iPhone or iPad to roll Pip the bao through the hills, gather bao and dumplings on the way, and bring everyone home to the steamer. In development.">
+<meta name="theme-color" content="#1CC3CF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ka-Bao!">
+<meta property="og:description" content="Tip your phone and the buns go rolling. In development for iPhone and iPad.">
+<meta property="og:url" content="https://retrospectgames.co.uk/ka-bao/">
+<meta property="og:image" content="https://retrospectgames.co.uk/assets/games/kabao.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://retrospectgames.co.uk/ka-bao/">
+<link rel="icon" type="image/png" href="/assets/icons/kabao.png">
+<link rel="stylesheet" href="kabao.css">
+</head>
+<body>
+<a class="skip" href="#buns">Skip to the page</a>
+<header class="bar">
+  <a class="studio" href="/" aria-label="Retro Spect"></a>
+  <nav aria-label="Sections"><a href="#buns">Buns</a><a href="#steamer">Steamer</a><a href="/diary/">Diary</a></nav>
+</header>
+
+<main>
+  <!-- A valley that rolls: kabao.js moves the planes at the speeds the game's art was made for, and Pip and the others along the trail. -->
+  <section class="hero" aria-label="Ka-Bao!">
+    <div class="valley" data-valley aria-hidden="true">
+      <div class="sky"></div>
+      <div class="plane" data-speed=".07" style="background-image:url(assets/layer-clouds.webp)"></div>
+      <div class="plane" data-speed=".13" style="background-image:url(assets/layer-haze.webp)"></div>
+      <div class="plane" data-speed=".24" style="background-image:url(assets/layer-jade.webp)"></div>
+      <div class="plane" data-speed=".36" style="background-image:url(assets/layer-temple.webp),url(assets/layer-lookout.webp)"></div>
+      <div class="plane" data-speed=".48" style="background-image:url(assets/layer-mist.webp)"></div>
+      <div class="plane trail" data-speed="1" style="background-image:url(assets/terrain-trail.webp)"></div>
+      <div class="things" data-things></div>
+      <div class="plane front" data-speed="1.16" style="background-image:url(assets/layer-foreground.webp)"></div>
+    </div>
+    <div class="words">
+      <h1><img src="assets/ui-logo.webp" width="1272" height="475" alt="Ka-Bao!"></h1>
+      <p class="line">Tip your phone and the buns go rolling.</p>
+      <p class="fine">In development for iPhone and iPad.</p>
+      <div class="try" data-try hidden>
+        <img src="assets/ui-tilt.webp" width="296" height="192" alt="">
+        <p data-hint></p>
+        <button type="button" class="quiet" data-still>Stop rolling</button>
+        <button type="button" class="red" data-tilt hidden>Tilt to roll</button>
+        <span class="seeds" aria-hidden="true"><img src="assets/ui-seed-icon.webp" width="190" height="209" alt=""><b data-seeds>00</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="under" id="buns">
+    <div class="pair">
+      <div><h2>You tip the hills</h2><p>Hold your iPhone or iPad sideways and tilt it. Pip picks up speed on the way down, and needs a good run-up for the steep bits. Golden seeds mark the way.</p></div>
+      <div><h2>Everyone you meet joins in</h2><p>Roll up to a bao or a dumpling and it tumbles along with you. Bring it home and it’s yours to keep.</p></div>
+    </div>
+    <ul class="shelf">
+      <li><button type="button" data-bun="joy whee love"><span class="bun"><img src="assets/body-pip.webp" width="400" height="400" alt=""><img src="assets/face-joy.webp" width="400" height="400" alt=""></span><b>Pip</b><span>Scallion bao</span></button></li>
+      <li><button type="button" data-bun="curious smile snack"><span class="bun"><img src="assets/body-momo.webp" width="400" height="400" alt=""><img src="assets/face-curious.webp" width="400" height="400" alt=""></span><b>Momo</b><span>Milk bao</span></button></li>
+      <li><button type="button" data-bun="shy love wink"><span class="bun"><img src="assets/body-blossom.webp" width="400" height="400" alt=""><img src="assets/face-shy.webp" width="400" height="400" alt=""></span><b>Blossom</b><span>Peach bao</span></button></li>
+      <li><button type="button" data-bun="smile sleepy proud"><span class="bun"><img src="assets/body-matcha.webp" width="400" height="400" alt=""><img src="assets/face-smile.webp" width="400" height="400" alt=""></span><b>Matcha</b><span>Green tea bao</span></button></li>
+      <li><button type="button" data-bun="silly dizzy joy"><span class="bun"><img src="assets/body-gigi.webp" width="400" height="400" alt=""><img src="assets/face-silly.webp" width="400" height="400" alt=""></span><b>Gigi</b><span>Pan-fried gyoza</span></button></li>
+      <li><button type="button" data-bun="determined starry proud"><span class="bun"><img src="assets/body-sumi.webp" width="400" height="400" alt=""><img src="assets/face-determined.webp" width="400" height="400" alt=""></span><b>Sumi</b><span>Prawn siu mai</span></button></li>
+      <li class="unmet"><span class="bun" style="--who:url(assets/body-dew.webp)"></span><span>Still out there</span></li>
+      <li class="unmet"><span class="bun" style="--who:url(assets/body-lucky.webp)"></span><span>Still out there</span></li>
+      <li class="unmet"><span class="bun" style="--who:url(assets/body-bamboo.webp)"></span><span>Still out there</span></li>
+      <li class="unmet"><span class="bun" style="--who:url(assets/body-petal.webp)"></span><span>Still out there</span></li>
+    </ul>
+  </section>
+
+  <section class="steamer" id="steamer">
+    <div class="warm"><h2>Home is a warm steamer</h2><p>It’s waiting at the end of the trail. Everyone hops in, one after another.</p></div>
+    <div class="end" data-end aria-hidden="true">
+      <div class="scene">
+        <img class="full" src="assets/layer-jade.webp" width="1774" height="887" loading="lazy" alt=""><img class="full" src="assets/layer-mist.webp" width="1774" height="887" loading="lazy" alt=""><img class="full" src="assets/terrain-finish.webp" width="1774" height="887" loading="lazy" alt="">
+        <img class="steam" src="assets/fx-steam.webp" width="308" height="465" loading="lazy" alt="">
+        <img class="basket" src="assets/prop-steamer.webp" width="456" height="352" loading="lazy" alt="">
+        <span class="queue"><i class="bun" style="--n:4"><img src="assets/body-sumi.webp" alt=""><img src="assets/face-proud.webp" alt=""></i><i class="bun" style="--n:3"><img src="assets/body-blossom.webp" alt=""><img src="assets/face-shy.webp" alt=""></i><i class="bun" style="--n:2"><img src="assets/body-gigi.webp" alt=""><img src="assets/face-silly.webp" alt=""></i><i class="bun" style="--n:1"><img src="assets/body-momo.webp" alt=""><img src="assets/face-smile.webp" alt=""></i><i class="bun lead" style="--n:0"><img src="assets/body-pip.webp" alt=""><img src="assets/face-joy.webp" alt=""></i></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="More about the game">
+    <dl>
+      <div><dt>Sitting up or lying down</dt><dd>You choose how far you need to tilt, and which way of holding it counts as level.</dd></div>
+      <div><dt>If you fall</dt><dd>You go back to the last checkpoint with everyone and everything you’ve picked up.</dd></div>
+      <div><dt>When?</dt><dd>It’s early days. The <a href="/diary/">development diary</a> says how it’s coming along.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer><p>© <a href="/">Retro Spect</a> 2026</p></footer>
+<script src="kabao.js" defer></script>
+</body>
+</html>
