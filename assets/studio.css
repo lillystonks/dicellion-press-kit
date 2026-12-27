@@ -23,7 +23,7 @@ body:has([data-g="riichi"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { 
 body:has([data-g="skyline"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #B9552A; }
 body:has([data-g="beth"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #000; }
 body:has([data-g="tokyo"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #CC3A27; }
-body:has([data-g="kabao"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #4F7A0F; }
+body:has([data-g="kabao"] a:is(:hover, :focus-visible)) :is(.hero, .hero h1) { color: #1CC3CF; }
 
 /* six across, or two rows of three on a tablet; the next game simply joins the end */
 .games ul { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 56px clamp(22px, 2.2vw, 32px); }
