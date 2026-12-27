@@ -42,7 +42,7 @@ h1 img { width: min(74vw, calc(var(--s) * .5), 460px); height: auto; margin-left
 
 /* Under the grass */
 .under { padding: clamp(56px, 7vw, 100px) 24px clamp(70px, 8vw, 120px); }
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(36px, 7vw, 100px); max-width: 1112px; margin: 0 auto; } .pair p { margin-top: 14px; max-width: 44ch; }
+.pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(30px, 4.5vw, 64px); max-width: 1112px; margin: 0 auto; } .pair p { margin-top: 14px; max-width: 44ch; }
 /* each row of buns stands on its own ledge of turf */
 .shelf { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 56px; max-width: 1160px; margin: clamp(48px, 6vw, 84px) auto 0; text-align: center; }
 .shelf li:not(.turf) { position: relative; } .shelf button { display: block; width: 100%; padding: 0; border: 0; background: none; } .shelf .bun { width: min(190px, 100%); aspect-ratio: 1; margin: 0 auto; transform-origin: 50% 94%; }
@@ -52,23 +52,38 @@ h1 img { width: min(74vw, calc(var(--s) * .5), 460px); height: auto; margin-left
 .shelf button:hover .bun { transform: rotate(-4deg); } .shelf .bun { transition: transform .2s; } .shelf .hop { animation: hop .5s; }
 @keyframes hop { 0% { scale: 1.08 .9; } 35% { translate: 0 -34px; scale: .96 1.05; } 75% { translate: 0; scale: 1.08 .92; } }
 
+/* The worlds: one picture of the game, and the islands from its map to choose between */
+.worlds { max-width: 1160px; margin: 0 auto; padding: 0 24px clamp(70px, 8vw, 120px); } #worlds { scroll-margin-top: 104px; } .worlds > p { margin-top: 14px; max-width: 56ch; }
+.worlds figure, .breaks figure { margin: 0; } .worlds figure { margin-top: clamp(28px, 4vw, 48px); }
+.worlds figure img, .breaks figure > img { width: 100%; height: auto; border: 5px solid var(--cream); border-radius: clamp(18px, 3.4vw, 40px); box-shadow: 0 8px 0 #E7B275; background: #0B5A50; }
+.worlds figcaption { margin-top: 26px; text-align: center; font: 400 clamp(1.3rem, 2.2vw, 1.7rem)/1.2 var(--round); color: var(--cream); }
+.islands { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
+.islands button { display: block; width: 100%; height: 100%; padding: 6px 2px 10px; border: 0; border-radius: 22px; background: none; text-align: center; font-size: .92rem; font-weight: 800; line-height: 1.2; }
+.islands img { width: 100%; height: auto; transition: transform .2s; } .islands button:hover img { transform: translateY(-4px); } .islands span { display: block; margin-top: 4px; }
+.islands [aria-pressed="true"] { background: #FDF0D01F; color: var(--cream); } .islands [aria-pressed="true"] img { transform: translateY(-4px) scale(1.06); }
+
 /* The steamer at the end of the trail */
 .steamer { position: relative; margin-top: -1px; overflow: hidden; background: url(assets/layer-sky.webp) center top / 100% 82% no-repeat, var(--ground); color: #06383A; }
 .steamer::before { content: ""; position: absolute; z-index: 1; inset: -2px 0 auto; height: 40px; background: linear-gradient(var(--ground) 16px, transparent 16px), radial-gradient(circle at 50% 14px, var(--ground) 19px, transparent 19.6px) 50% 0 / 34px 44px repeat-x; }
 .warm { position: relative; z-index: 2; width: min(1160px, 100%); margin: 0 auto; padding: clamp(84px, 9vw, 130px) 24px 0; } .warm h2 { color: #06383A; } .warm p { margin-top: 12px; max-width: 34ch; font-weight: 700; }
 .end { position: relative; margin-top: clamp(-260px, -13vw, -40px); } .scene { position: relative; width: max(100%, 1000px); left: 50%; transform: translateX(-50%); aspect-ratio: 2; } .full { position: absolute; inset: 0; width: 100%; height: 100%; }
 .basket, .steam { position: absolute; height: auto; } .basket { left: 82.2%; width: 16%; top: 50.5%; } .steam { left: 86.4%; width: 7.4%; bottom: 47%; animation: steam 3.2s ease-in-out infinite alternate; transform-origin: 50% 100%; } @keyframes steam { from { transform: skewX(-4deg); } to { transform: skewX(5deg) scaleY(1.05); } }
+.cheer { position: absolute; z-index: 2; left: 76%; top: 24%; width: 23%; height: auto; opacity: 0; } .cheer.on { opacity: 1; animation: cheer .55s cubic-bezier(.3, 1.9, .5, 1); } @keyframes cheer { from { scale: .2; rotate: -14deg; opacity: 0; } }
 .queue .bun { position: absolute; width: 9%; aspect-ratio: 1; left: calc(66.5% - var(--n) * 6.6%); top: calc(57% + var(--n) * 4.1%); } .queue .lead { width: 13%; left: 68%; top: 49%; }
+
+/* Bao's two tea screens */
+.breaks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(24px, 3vw, 36px); max-width: 1160px; margin: 0 auto; padding: clamp(48px, 6vw, 84px) 24px 0; } .breaks h2 { margin-top: 28px; font-size: 1.6rem; } .breaks p { margin-top: 8px; max-width: 40ch; }
 
 .facts { padding: clamp(40px, 6vw, 80px) 24px 0; } .facts dl { max-width: 46rem; margin: 0 auto; } .facts dl div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 20px; padding: 20px 0; } .facts dl div + div { border-top: 2px solid #FDF0D026; } .facts dt { font: 400 1.1rem/1.45 var(--round); color: var(--cream); }
 footer { padding: 50px 24px; text-align: center; }
 
-@media (max-width: 860px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .pair, .breaks { grid-template-columns: minmax(0, 1fr); } .islands { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .bar { padding-inline: 16px; } .words { padding: 66px 20px 0; } .try { padding: 8px 14px 10px; gap: 6px 12px; } .try > img { width: 46px; } .try .seeds { min-height: 40px; } .try:has([data-tilt]:not([hidden])) > img { display: none; } .quiet { min-height: 40px; } .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } .facts dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .islands span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .islands button { position: relative; padding: 4px; } .bar nav { gap: 13px; font-size: 1rem; }
   .scene { left: auto; right: 0; transform: translateX(calc(-1 * (1000px - 100vw))); width: 1000px; } .end { margin-top: -110px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .steam, .shelf .hop, .things .shout { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .steam, .shelf .hop, .things .shout, .cheer.on { animation: none; } .islands img { transition: none; } }
 
 /* the Retro Spect logo, back to the home page: painted in this page's own colour */
 .studio { display: block; flex: none; }

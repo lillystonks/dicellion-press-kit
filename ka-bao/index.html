@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ka-Bao! Tip your phone and the buns go rolling</title>
-<meta name="description" content="Tilt your iPhone or iPad to roll Bao through the hills, gather buns and dumplings on the way, and bring everyone home to the steamer. In development.">
+<meta name="description" content="Tilt your iPhone or iPad to roll Bao through the hills, tap to jump, gather buns and dumplings on the way, and bring everyone home to the steamer. In development.">
 <meta name="theme-color" content="#1CC3CF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ka-Bao!">
@@ -14,13 +14,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://retrospectgames.co.uk/ka-bao/">
 <link rel="icon" type="image/png" href="/assets/icons/kabao.png?v=bbb5ae4c">
-<link rel="stylesheet" href="kabao.css?v=ff17d774">
+<link rel="stylesheet" href="kabao.css?v=29a738a0">
 </head>
 <body>
 <a class="skip" href="#buns">Skip to the page</a>
 <header class="bar">
   <a class="studio" href="/" aria-label="Retro Spect"></a>
-  <nav aria-label="Sections"><a href="#buns">Buns</a><a href="#steamer">Steamer</a><a href="/diary/">Diary</a></nav>
+  <nav aria-label="Sections"><a href="#buns">Buns</a><a href="#worlds">Worlds</a><a href="#steamer">Steamer</a><a href="/diary/">Diary</a></nav>
 </header>
 
 <main>
@@ -53,7 +53,8 @@
 
   <section class="under" id="buns">
     <div class="pair">
-      <div><h2>You tip the hills</h2><p>Hold your iPhone or iPad sideways and tilt it. Bao picks up speed on the way down, and needs a good run-up for the steep bits. Golden seeds mark the way.</p></div>
+      <div><h2>You tip the hills</h2><p>Hold your iPhone or iPad sideways and tilt it. Bao picks up speed on the way down, and needs a good run-up for the steep bits.</p></div>
+      <div><h2>Tap anywhere to jump</h2><p>Touch any part of the screen and everyone jumps at once, over the gaps and up to the treats that are out of reach.</p></div>
       <div><h2>Everyone you meet joins in</h2><p>Roll up to a bao or a dumpling and it tumbles along with you. Bring it home and it’s yours to keep.</p></div>
     </div>
     <ul class="shelf">
@@ -70,6 +71,25 @@
     </ul>
   </section>
 
+  <section class="worlds" id="worlds">
+    <h2>Every world has its own hills</h2>
+    <p>Mushrooms and jellies bounce you, bubbles lift you, cannons fire you across the water, and the bridges play a note for every plank.</p>
+    <figure>
+      <img data-view src="assets/world-bamboo-valley-2000.webp" srcset="assets/world-bamboo-valley-1000.webp 1000w, assets/world-bamboo-valley-2000.webp 2000w" sizes="(max-width: 1160px) calc(100vw - 48px), 1112px" width="2000" height="920" loading="lazy" alt="Bao and a friend in mid-air between a sleeping cloud and a red mushroom, with golden seeds and tall bamboo around them">
+      <figcaption data-where aria-live="polite">Bamboo Valley</figcaption>
+    </figure>
+    <ul class="islands" data-islands hidden>
+      <li><button type="button" data-world="bamboo-valley" data-alt="Bao and a friend in mid-air between a sleeping cloud and a red mushroom, with golden seeds and tall bamboo around them" aria-pressed="true"><img src="assets/island-bamboo-valley.webp" width="320" height="320" loading="lazy" alt=""><span>Bamboo Valley</span></button></li>
+      <li><button type="button" data-world="peach-blossom-orchard" data-alt="Bao rolling past smiling flowers towards a floating bubble, under pink blossom" aria-pressed="false"><img src="assets/island-peach-blossom-orchard.webp" width="320" height="320" loading="lazy" alt=""><span>Peach Blossom Orchard</span></button></li>
+      <li><button type="button" data-world="lantern-harbour" data-alt="Bao with hearts for eyes as a new friend joins in, on a hill above a harbour lit by lanterns" aria-pressed="false"><img src="assets/island-lantern-harbour.webp" width="320" height="320" loading="lazy" alt=""><span>Lantern Harbour</span></button></li>
+      <li><button type="button" data-world="snowcap-springs" data-alt="Bao and friends racing over a snowy hill between two ice slides" aria-pressed="false"><img src="assets/island-snowcap-springs.webp" width="320" height="320" loading="lazy" alt=""><span>Snowcap Springs</span></button></li>
+      <li><button type="button" data-world="lotus-lagoon" data-alt="Bao jumping over the water beside a leaping koi, towards a cloud, with willows behind" aria-pressed="false"><img src="assets/island-lotus-lagoon.webp" width="320" height="320" loading="lazy" alt=""><span>Lotus Lagoon</span></button></li>
+      <li><button type="button" data-world="golden-terraces" data-alt="Bao rolling towards a biscuit wall and a tall pinwheel, with rice terraces and a water wheel behind" aria-pressed="false"><img src="assets/island-golden-terraces.webp" width="320" height="320" loading="lazy" alt=""><span>Golden Terraces</span></button></li>
+      <li><button type="button" data-world="maple-pass" data-alt="Bao rolling down a red hill towards a mushroom, with maple trees and a blue-roofed pavilion behind" aria-pressed="false"><img src="assets/island-maple-pass.webp" width="320" height="320" loading="lazy" alt=""><span>Maple Pass</span></button></li>
+      <li><button type="button" data-world="moonlit-caverns" data-alt="Bao rolling through a purple cave towards flowers and a row of dominoes, under a crescent moon" aria-pressed="false"><img src="assets/island-moonlit-caverns.webp" width="320" height="320" loading="lazy" alt=""><span>Moonlit Caverns</span></button></li>
+    </ul>
+  </section>
+
   <section class="steamer" id="steamer">
     <div class="warm"><h2>Home is a warm steamer</h2><p>It’s waiting at the end of the trail. Everyone hops in, one after another.</p></div>
     <div class="end" data-end aria-hidden="true">
@@ -77,20 +97,32 @@
         <img class="full" src="assets/layer-jade.webp" width="1774" height="887" loading="lazy" alt=""><img class="full" src="assets/layer-mist.webp" width="1774" height="887" loading="lazy" alt=""><img class="full" src="assets/terrain-finish.webp" width="1774" height="887" loading="lazy" alt="">
         <img class="steam" src="assets/fx-steam.webp" width="308" height="465" loading="lazy" alt="">
         <img class="basket" src="assets/prop-steamer.webp" width="456" height="352" loading="lazy" alt="">
+        <img class="cheer" src="assets/ui-logo.webp" width="1272" height="475" loading="lazy" alt="">
         <span class="queue"><i class="bun" style="--n:4"><img src="assets/body-sumi.webp" alt=""><img src="assets/face-proud.webp" alt=""></i><i class="bun" style="--n:3"><img src="assets/body-blossom.webp" alt=""><img src="assets/face-shy.webp" alt=""></i><i class="bun" style="--n:2"><img src="assets/body-gigi.webp" alt=""><img src="assets/face-silly.webp" alt=""></i><i class="bun" style="--n:1"><img src="assets/body-momo.webp" alt=""><img src="assets/face-smile.webp" alt=""></i><i class="bun lead" style="--n:0"><img src="assets/body-bao.webp" alt=""><img src="assets/face-joy.webp" alt=""></i></span>
       </div>
     </div>
+  </section>
+
+  <section class="breaks" aria-label="Tea">
+    <figure>
+      <img src="assets/menu-home-for-tea-2000.webp" srcset="assets/menu-home-for-tea-1000.webp 1000w, assets/menu-home-for-tea-2000.webp 2000w" sizes="(max-width: 860px) calc(100vw - 48px), 540px" width="2000" height="920" loading="lazy" alt="The end of a level. Bao flies out of a bamboo steamer, laughing, beside a card that says Home for tea!">
+      <figcaption><h2>Home for tea</h2><p>When Bao gets home, you see how many friends came with him and how many treats you picked up.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="assets/menu-tea-break-2000.webp" srcset="assets/menu-tea-break-1000.webp 1000w, assets/menu-tea-break-2000.webp 2000w" sizes="(max-width: 860px) calc(100vw - 48px), 540px" width="2000" height="920" loading="lazy" alt="The pause screen. Bao asleep on a red cushion with a cup of tea, beside a card that says Tea break">
+      <figcaption><h2>Tea break</h2><p>Stop whenever you like. Bao has a nap on his cushion until you come back.</p></figcaption>
+    </figure>
   </section>
 
   <section class="facts" aria-label="More about the game">
     <dl>
       <div><dt>Sitting up or lying down</dt><dd>You choose how far you need to tilt, and which way of holding it counts as level.</dd></div>
       <div><dt>If you fall</dt><dd>You go back to the last checkpoint with everyone and everything you’ve picked up.</dd></div>
-      <div><dt>When?</dt><dd>It’s early days. The <a href="/diary/">development diary</a> says how it’s coming along.</dd></div>
+      <div><dt>When?</dt><dd>There’s no date yet. The <a href="/diary/">development diary</a> says how it’s coming along.</dd></div>
     </dl>
   </section>
 </main>
 <footer><p>© <a href="/">Retro Spect</a> 2026</p></footer>
-<script src="kabao.js?v=dbebd966" defer></script>
+<script src="kabao.js?v=e979848a" defer></script>
 </body>
 </html>
