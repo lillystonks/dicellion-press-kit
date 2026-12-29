@@ -15,24 +15,47 @@
   function img(name) { var i = new Image(); i.src = "assets/" + name + ".webp"; i.alt = ""; return i; }
   ["joy", "whee", "love", "starry", "determined", "sleepy"].forEach(function (f) { img("face-" + f); });
   function bun(who, face, x, r, joined) {
-    var b = { who: who, own: face, face: face, x: x, v: 0, r: r, turn: 0, up: 0, rise: 0, joined: joined, till: 0, el: document.createElement("div"), shade: document.createElement("div") };
+    var b = { who: who, own: face, face: face, x: x, v: 0, r: r, turn: 0, up: 0, rise: 0, flip: 0, joined: joined, till: 0, el: document.createElement("div"), shade: document.createElement("div") };
     b.el.className = "bun"; b.shade.className = "shade"; b.el.appendChild(img("body-" + who)); b.pic = b.el.appendChild(img("face-" + face)); things.appendChild(b.shade); things.appendChild(b.el); return b;
   }
   var bao = bun("bao", "joy", 560, 54, true), all = [bun("gigi", "silly", 330, 38, true), bun("momo", "curious", 215, 36, true), bao, bun("blossom", "shy", 1980, 36), bun("matcha", "smile", 3560, 36), bun("sumi", "determined", 5000, 36)];
   function pull(b, face, secs) { b.till = clock + secs; wear(b, face); }
   function wear(b, face) { if (b.face !== face) { b.face = face; b.pic.src = "assets/face-" + face + ".webp"; } }
 
-  // ---- seeds, up every climb. A seed stays taken for as long as its hill is in sight
+  // ---- treats, up every climb: seeds and bamboo shoots in turn, then a lucky bell. One stays taken for as long as its hill is in sight
   var seeds = {}, count = 0, tally = $("[data-seeds]"), SPOTS = [.6, .67, .74, .81, .88];
   function sow(from, to) {
-    for (var t = Math.floor(from / TILE); t <= Math.floor(to / TILE); t++) SPOTS.forEach(function (f, i) { var k = t + ":" + i; if (!seeds[k]) { var e = document.createElement("div"); e.className = "seed"; things.appendChild(e); seeds[k] = { x: (t + f) * TILE, el: e }; } });
+    for (var t = Math.floor(from / TILE); t <= Math.floor(to / TILE); t++) SPOTS.forEach(function (f, i) { var k = t + ":" + i; if (!seeds[k]) { var e = document.createElement("div"); e.className = "seed" + (i === 4 ? " bell" : i % 2 ? " shoot" : ""); things.appendChild(e); seeds[k] = { x: (t + f) * TILE, el: e }; } });
     Object.keys(seeds).forEach(function (k) { var x = seeds[k].x; if (x < from - TILE || x > to + TILE) { seeds[k].el.remove(); delete seeds[k]; } });
   }
-  // a tap or a click: everyone who has joined in jumps, the ones behind a moment later
-  function jump() { if (stopped || !running) return; all.forEach(function (b) { if (b.joined) setTimeout(function () { b.rise = 620; }, Math.min(240, Math.abs(bao.x - b.x) * .7)); }); pull(bao, "whee", .7); if (!shouts.some(function (s) { return s.b === bao; })) shout(bao, "ui-logo.webp"); }
+  // a tap or a click: everyone who has joined in jumps, the ones behind a moment later. Once more in the air is a smaller leap with a somersault
+  function jump() {
+    if (stopped || !running) return; var again = bao.up > 0; if (again && bao.twice) return; bao.twice = again;
+    all.forEach(function (b) { if (b.joined) setTimeout(function () { if (again) { b.rise = Math.min(760, 540 + Math.max(0, b.rise) * .35); b.flip = Math.PI * 2; } else b.rise = 620; }, Math.min(240, Math.abs(bao.x - b.x) * .7)); });
+    pull(bao, "whee", again ? 1 : .7);
+  }
   // one word at a time, as in the game
   ["name-blossom.svg", "name-matcha.svg", "name-sumi.svg"].forEach(function (f) { new Image().src = "assets/" + f; });
-  function shout(b, file) { shouts.forEach(function (s) { s.el.remove(); }); shouts = []; var e = document.createElement("img"); e.className = "shout"; e.alt = ""; e.src = "assets/" + (file || "name-" + b.who + ".svg"); things.appendChild(e); shouts.push({ el: e, b: b, till: clock + 1.4 }); }
+  // ---- what stands in the dips, behind the hill: [picture, place in the dip, width, how much of it the land hides, how far it leans on the beat]
+  var BACK = [[["tiger", .5, 860, .2, 1.1]],
+    [["moss-rocks", .625, 250, .12, 0], ["banyan", .47, 440, .05, 1.6], ["valley-flowers", .35, 150, .1, 4]],
+    [["bamboo-jade", .345, 118, .05, 2.2], ["pavilion", .5, 470, .06, 0], ["flower-bush", .655, 230, .12, 3]],
+    [["bamboo-grove", .42, 205, .05, 2], ["bamboo-trio", .58, 175, .05, 2.4], ["flower-bush", .5, 250, .12, 3]]], planted = {}, back = $("[data-back]");
+  function plant(from, to) {
+    for (var t = Math.floor(from / TILE) - 1; t <= Math.floor(to / TILE) + 1; t++) if (!planted[t]) planted[t] = BACK[((t % 4) + 4) % 4].map(function (p) {
+      var x = (t + p[1]) * TILE, reach = p[2] * .3, e = img("valley-" + p[0]); back.appendChild(e);
+      return { el: e, x: x, w: p[2], foot: Math.min(high(x), high(x - reach), high(x + reach)), sunk: p[3], sway: p[4] };
+    });
+    Object.keys(planted).forEach(function (t) { if ((+t + 2) * TILE < from || (t - 1) * TILE > to) { planted[t].forEach(function (p) { p.el.remove(); }); delete planted[t]; } });
+  }
+  function sway(left) {
+    var beat = clock * Math.PI * 2;                                                                       // two beats a second: a lean each way, down on every beat
+    Object.keys(planted).forEach(function (t) { planted[t].forEach(function (p) {
+      p.el.style.width = p.w * u + "px";
+      p.el.style.transform = "translate(" + ((p.x - left - p.w / 2) * u).toFixed(1) + "px," + (H - p.foot * u).toFixed(1) + "px) translateY(" + (p.sunk * 100 - 100) + "%) rotate(" + (Math.sin(beat / 2 + p.x) * p.sway).toFixed(2) + "deg) scaleY(" + (p.sway ? 1 - .012 * (1 + Math.cos(beat)) : 1).toFixed(4) + ")";
+    }); });
+  }
+  function shout(b) { shouts.forEach(function (s) { s.el.remove(); }); shouts = []; var e = document.createElement("img"); e.className = "shout"; e.alt = ""; e.src = "assets/name-" + b.who + ".svg"; things.appendChild(e); shouts.push({ el: e, b: b, till: clock + 1.4 }); }
 
   // ---- rolling: the pull of a leaning world along the slope under each bun
   var clock = 0, lean = 0, want = 0, eye = bao.x, shouts = [], idle = 0, WAY = Math.PI / 180;
@@ -41,6 +64,7 @@
     all.forEach(function (b) {
       if (!b.joined) return;
       if (b.rise || b.up) { b.rise -= 1900 * dt; b.up += b.rise * dt; if (b.up <= 0) b.up = b.rise = 0; }
+      if (b.flip > 0) { var over = Math.min(b.flip, dt * 13); b.turn += over; b.flip -= over; }
       var acc = 1000 * Math.sin(a - slope(b.x)), gap = bao.x - b.x;
       if (b !== bao && Math.abs(gap) > 190) acc += (gap - (gap > 0 ? 190 : -190)) * 6;
       b.v += acc * dt; b.v *= 1 - .8 * dt; b.v = Math.max(-1000, Math.min(1000, b.v));
@@ -74,17 +98,17 @@
   function draw() {
     var stand = W > 900 ? .6 : .5, left = eye - W * stand / u;                                           // the board x at the valley's left edge
     planes.forEach(function (p) { var wide = p.wide * S, off = ((left * p.speed * u % wide) + wide) % wide; p.el.style.transform = "translate3d(" + (-off).toFixed(1) + "px,0,0)"; });
-    sow(left, left + W / u);
+    sow(left, left + W / u); plant(left, left + W / u); sway(left);
     all.forEach(function (b) {
       var s = slope(b.x), x = (b.x - left - Math.sin(s) * b.r) * u, y = H - (high(b.x) + b.up + Math.cos(s) * b.r) * u;
       put(b.el, x - b.w / 2, y - b.w * .566, " rotate(" + b.turn.toFixed(3) + "rad)");
       put(b.shade, (b.x - left - b.r) * u, H - (high(b.x) + b.r * .1) * u, " rotate(" + (-s).toFixed(3) + "rad) scale(" + (1 - Math.min(.5, b.up / 260)).toFixed(2) + ")");
     });
-    var sw = 44 * u, sh = 64 * u;
+    var sw = 50 * u, sh = 54 * u;
     Object.keys(seeds).forEach(function (k) { var s = seeds[k]; if (s.got) return; s.el.style.width = sw + "px"; s.el.style.height = sh + "px"; put(s.el, (s.x - left) * u - sw / 2, H - (high(s.x) + 74) * u - sh / 2 + Math.sin(clock * 3 + s.x) * 3); });
     shouts = shouts.filter(function (s) { if (clock > s.till) { s.el.remove(); return false; } var w = s.el.offsetWidth, h = s.el.offsetHeight, x = (s.b.x - left) * u - w / 2, foot = high(s.b.x) + s.b.up;
-      // no room over a high jump, between the bun and the cream box: the word goes under the bun instead
-      if (s.low === undefined && w) s.low = H - (high(s.b.x) + (s.b === bao ? 101 : 0) + 118) * u - h < box.offsetTop + box.offsetHeight && x < box.offsetLeft + box.offsetWidth + side && x + w > box.offsetLeft + side;
+      // no room between the bun and the cream box: the name goes under the bun instead
+      if (s.low === undefined && w) s.low = H - (high(s.b.x) + 118) * u - h < box.offsetTop + box.offsetHeight && x < box.offsetLeft + box.offsetWidth + side && x + w > box.offsetLeft + side;
       put(s.el, x, s.low ? H - foot * u + 6 : H - (foot + 118) * u - h); return true; });
     valley.style.transform = "rotate(" + (lean * 2.6).toFixed(2) + "deg)";
   }
@@ -113,9 +137,9 @@
   function feel(e) {
     if (e.gamma === null) return; var turn = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
     var t = turn === 90 ? e.beta : turn === -90 || turn === 270 ? -e.beta : e.gamma; if (flat === null) flat = Math.abs(t) < 25 ? t : 0;
-    tilted = Math.max(-1, Math.min(1, (t - flat) / 24)); hint.textContent = "Tilt to roll. Tap to jump."; ask.hidden = true;
+    tilted = Math.max(-1, Math.min(1, (t - flat) / 15)); hint.textContent = "Tilt to roll. Tap to jump, and again in the air."; ask.hidden = true;
   }
-  $("[data-try]").hidden = false; hint.textContent = touch ? "Hold a side to roll. Tap to jump." : "Go on, tip it: point left or right, and click to jump.";
+  $("[data-try]").hidden = false; hint.textContent = touch ? "Hold a side to roll. Tap to jump, and again in the air." : "Go on, tip it: point left or right, and click to jump. Click again in the air.";
   if (touch && window.DeviceOrientationEvent) {
     if (DeviceOrientationEvent.requestPermission) { ask.hidden = false; ask.addEventListener("click", function () { DeviceOrientationEvent.requestPermission().then(function (a) { if (a === "granted") { addEventListener("deviceorientation", feel); go(); } else ask.hidden = true; }).catch(function () { ask.hidden = true; }); }); }
     else addEventListener("deviceorientation", feel);
