@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ka-Bao! Tip your phone and the buns go rolling</title>
 <meta name="description" content="Tilt your iPhone or iPad to roll Bao through the hills, tap to jump, gather buns and dumplings on the way, and bring everyone home to the steamer. In development.">
-<meta name="theme-color" content="#1CC3CF">
+<meta name="theme-color" content="#8C1D45">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ka-Bao!">
 <meta property="og:description" content="Tip your phone and the buns go rolling. In development for iPhone and iPad.">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://retrospectgames.co.uk/ka-bao/">
 <link rel="icon" type="image/png" href="/assets/icons/kabao.png?v=bbb5ae4c">
-<link rel="stylesheet" href="kabao.css?v=6104e735">
+<link rel="stylesheet" href="kabao.css?v=834c5a36">
 </head>
 <body>
 <a class="skip" href="#buns">Skip to the page</a>
@@ -24,32 +24,18 @@
 </header>
 
 <main>
-  <!-- A valley that rolls: kabao.js moves the planes at the speeds the game's art was made for, and Bao and the others along the trail. -->
+  <!-- Dragon Drums: kabao.js draws the dragon swimming round the name, and Bao and the others on the hill. -->
   <section class="hero" aria-label="Ka-Bao!">
-    <div class="valley" data-valley aria-hidden="true">
-      <div class="sky"></div>
-      <div class="plane" data-speed=".07" style="background-image:url(assets/layer-clouds.webp)"></div>
-      <div class="plane" data-speed=".13" style="background-image:url(assets/layer-haze.webp)"></div>
-      <div class="plane" data-speed=".24" style="background-image:url(assets/layer-jade.webp)"></div>
-      <div class="plane" data-speed=".36" style="background-image:url(assets/layer-temple.webp),url(assets/layer-lookout.webp)"></div>
-      <div class="plane" data-speed=".48" style="background-image:url(assets/layer-mist.webp)"></div>
-      <div class="things back" data-back></div>
-      <div class="plane trail" data-speed="1" style="background-image:url(assets/terrain-trail.webp)"></div>
-      <div class="things" data-things></div>
-      <div class="plane front" data-speed="1.16" style="background-image:url(assets/layer-foreground.webp)"></div>
-    </div>
-    <div class="words">
-      <h1><img src="assets/ui-logo.webp" width="1272" height="475" alt="Ka-Bao!"></h1>
+    <div class="rays"></div><div class="fans" data-fans></div>
+    <canvas data-behind aria-hidden="true"></canvas>
+    <h1><img src="assets/ui-logo.webp" width="1272" height="475" alt="Ka-Bao!"></h1>
+    <canvas data-front aria-hidden="true"></canvas>
+    <div class="earth">
       <p class="line">Tip your phone and the buns go rolling.</p>
       <p class="fine">In development for iPhone and iPad.</p>
-      <div class="try" data-try hidden>
-        <img src="assets/ui-tilt.webp" width="296" height="192" alt="">
-        <p data-hint></p>
-        <button type="button" class="quiet" data-still>Stop rolling</button>
-        <button type="button" class="red" data-tilt hidden>Tilt to roll</button>
-        <span class="seeds" aria-hidden="true"><img src="assets/ui-seed-icon.webp" width="190" height="209" alt=""><b data-seeds>00</b></span>
-      </div>
+      <button type="button" class="red" data-tilt hidden>Tilt to roll</button>
     </div>
+    <button type="button" class="still" data-still hidden></button>
   </section>
 
   <section class="under" id="buns">
@@ -81,7 +67,7 @@
     </figure>
     <ul class="islands" data-islands hidden>
       <li><button type="button" data-world="bamboo-valley" data-alt="Bao and friends rolling onto a musical bridge in front of an enormous laughing tiger" aria-pressed="true"><img src="assets/island-bamboo-valley.webp" width="320" height="320" loading="lazy" alt=""><span>Bamboo Valley</span></button></li>
-      <li><button type="button" data-world="peach-blossom-orchard" data-alt="Bao and friends on a hill beside a smiling peach, with a pink kirin peering in from the right" aria-pressed="false"><img src="assets/island-peach-blossom-orchard.webp" width="320" height="320" loading="lazy" alt=""><span>Peach Blossom Orchard</span></button></li>
+      <li><button type="button" data-world="peach-blossom-orchard" data-alt="Bao and friends on a hill beside a smiling peach, with a pink kirin peering in from the right" aria-pressed="false"><img src="assets/island-peach-blossom-orchard.webp" width="320" height="320" loading="lazy" alt=""><span>Peach Orchard</span></button></li>
       <li><button type="button" data-world="lantern-harbour" data-alt="Bao with stars in his eyes, leading his friends past a giant smiling lantern and a steamer stall at night" aria-pressed="false"><img src="assets/island-lantern-harbour.webp" width="320" height="320" loading="lazy" alt=""><span>Lantern Harbour</span></button></li>
       <li><button type="button" data-world="snowcap-springs" data-alt="Bao and friends in a snowy dip beside an ice pinwheel, with a huge crane behind them" aria-pressed="false"><img src="assets/island-snowcap-springs.webp" width="320" height="320" loading="lazy" alt=""><span>Snowcap Springs</span></button></li>
       <li><button type="button" data-world="lotus-lagoon" data-alt="Bao bouncing off a pink lotus beside a huge laughing kappa with a lily pad on its head" aria-pressed="false"><img src="assets/island-lotus-lagoon.webp" width="320" height="320" loading="lazy" alt=""><span>Lotus Lagoon</span></button></li>
@@ -94,22 +80,23 @@
       <li><button type="button" data-world="starfall-summit" data-alt="Bao and friends crossing a golden bridge in front of an enormous white rabbit, under hanging stars" aria-pressed="false"><img src="assets/island-starfall-summit.webp" width="320" height="320" loading="lazy" alt=""><span>Starfall Summit</span></button></li>
       <li><button type="button" data-world="noodle-falls" data-alt="Bao and friends sliding off a pair of chopsticks towards a giant otter holding a bowl of noodles" aria-pressed="false"><img src="assets/island-noodle-falls.webp" width="320" height="320" loading="lazy" alt=""><span>Noodle Falls</span></button></li>
       <li><button type="button" data-world="steamer-street" data-alt="Bao flying over cherry blossom towards an enormous smiling cat, with a snowy mountain behind the town" aria-pressed="false"><img src="assets/island-steamer-street.webp" width="320" height="320" loading="lazy" alt=""><span>Steamer Street</span></button></li>
-      <li><button type="button" data-world="honeycomb-hollow" data-alt="Bao and friends flying past three laughing wood spirits, among honeycombs and white flowers" aria-pressed="false"><img src="assets/island-honeycomb-hollow.webp" width="320" height="320" loading="lazy" alt=""><span>Honeycomb Hollow</span></button></li>
+      <li><button type="button" data-world="honeycomb-hollow" data-alt="Bao and friends flying past three laughing wood spirits, among honeycombs and white flowers" aria-pressed="false"><img src="assets/island-honeycomb-hollow.webp" width="320" height="320" loading="lazy" alt=""><span>Honey Hollow</span></button></li>
       <li><button type="button" data-world="dragon-drums" data-alt="Bao bouncing off a drum in front of a long green dragon, among red paper fans" aria-pressed="false"><img src="assets/island-dragon-drums.webp" width="320" height="320" loading="lazy" alt=""><span>Dragon Drums</span></button></li>
     </ul>
   </section>
 
-  <section class="steamer" id="steamer">
+  <!-- Bao, Matcha and Blossom laughing in the steamer. Clicking one changes their face -->
+  <section class="steamer" id="steamer" data-steamer>
+    <div class="rays"></div>
     <div class="warm"><h2>Home is a warm steamer</h2><p>It’s waiting at the end of the trail. Everyone hops in, one after another.</p></div>
-    <div class="end" data-end aria-hidden="true">
-      <div class="scene">
-        <img class="full" src="assets/layer-jade.webp" width="1774" height="887" loading="lazy" alt=""><img class="full" src="assets/layer-mist.webp" width="1774" height="887" loading="lazy" alt=""><img class="full" src="assets/terrain-finish.webp" width="1774" height="887" loading="lazy" alt="">
-        <img class="steam" src="assets/fx-steam.webp" width="308" height="465" loading="lazy" alt="">
-        <img class="basket" src="assets/prop-steamer.webp" width="456" height="352" loading="lazy" alt="">
-        <img class="cheer" src="assets/ui-logo.webp" width="1272" height="475" loading="lazy" alt="">
-        <span class="queue"><i class="bun" style="--n:4"><img src="assets/body-sumi.webp" alt=""><img src="assets/face-proud.webp" alt=""></i><i class="bun" style="--n:3"><img src="assets/body-blossom.webp" alt=""><img src="assets/face-shy.webp" alt=""></i><i class="bun" style="--n:2"><img src="assets/body-gigi.webp" alt=""><img src="assets/face-silly.webp" alt=""></i><i class="bun" style="--n:1"><img src="assets/body-momo.webp" alt=""><img src="assets/face-smile.webp" alt=""></i><i class="bun lead" style="--n:0"><img src="assets/body-bao.webp" alt=""><img src="assets/face-joy.webp" alt=""></i></span>
+    <div class="tower" data-tower role="img" aria-label="Bao, Matcha and Blossom laughing, piled up in a bamboo steamer"><i class="puff"></i><i class="puff"></i><i class="puff"></i>
+      <div class="squash" data-squash><img src="assets/steamer-pile.webp" loading="lazy" alt="">
+        <img class="face" data-faces="joy love starry" style="--x:52.1;--y:29.7;--w:57.2;--a:20.3deg" src="assets/face-joy.webp" loading="lazy" alt="">
+        <img class="face" data-faces="smile curious shy love" style="--x:34;--y:58.1;--w:42.5;--a:-14.7deg" src="assets/face-smile.webp" loading="lazy" alt="">
+        <img class="face" data-faces="wink silly proud smile" style="--x:65.3;--y:59.3;--w:42.5;--a:12.6deg" src="assets/face-wink.webp" loading="lazy" alt="">
       </div>
     </div>
+    <button type="button" class="still" data-still hidden></button>
   </section>
 
   <section class="breaks" aria-label="Between the hills">
@@ -138,8 +125,21 @@
       <div><dt>When?</dt><dd>There’s no date yet. The <a href="/diary/">development diary</a> says how it’s coming along.</dd></div>
     </dl>
   </section>
+
+  <!-- Who lives in five of the worlds, each in a slice of their own, with the buns hopping along in front -->
+  <section class="everyone" data-everyone aria-label="A white fox, a kappa with a lily pad on its head, a ginger cat, a rabbit and an otter with a bowl of noodles, all laughing, with Bao and his friends hopping past">
+    <div class="slices" aria-hidden="true">
+      <div class="slice fox"><div class="who" style="--r:1.296;--k:82.6;--cx:15;--b:-2.5;--mk:130;--fx:24;--fy:33"><img src="assets/all-fox-body.webp" loading="lazy" alt=""><img class="head" src="assets/all-fox-head.webp" loading="lazy" alt="" style="transform-origin:15% 50%"></div></div>
+      <div class="slice kappa"><div class="who" style="--r:0.896;--k:82.6;--cx:52;--b:0;--mk:178;--fx:56;--fy:38"><img src="assets/all-kappa-body.webp" loading="lazy" alt=""><img class="head" src="assets/all-kappa-head.webp" loading="lazy" alt="" style="transform-origin:52% 50%"></div></div>
+      <div class="slice cat"><div class="who" style="--r:1.777;--k:67;--cx:26;--b:11;--mk:165;--fx:27;--fy:48"><img src="assets/all-cat-body.webp" loading="lazy" alt=""><img class="head" src="assets/all-cat-head.webp" loading="lazy" alt="" style="transform-origin:26% 50%"></div></div>
+      <div class="slice rabbit"><div class="who" style="--r:1.141;--k:82.6;--cx:60;--b:2;--mk:125;--fx:60;--fy:46"><img src="assets/all-rabbit-body.webp" loading="lazy" alt=""><img class="head" src="assets/all-rabbit-head.webp" loading="lazy" alt="" style="transform-origin:60% 50%"></div></div>
+      <div class="slice otter"><div class="who" style="--r:0.912;--k:87;--cx:46;--b:-6;--mk:250;--fx:38;--fy:22"><img src="assets/all-otter-body.webp" loading="lazy" alt=""><img class="head" src="assets/all-otter-head.webp" loading="lazy" alt="" style="transform-origin:46% 50%"></div></div>
+    </div>
+    <canvas data-crowd aria-hidden="true"></canvas>
+    <button type="button" class="still" data-still hidden></button>
+  </section>
 </main>
 <footer><p>© <a href="/">Retro Spect</a> 2026</p></footer>
-<script src="kabao.js?v=c07679a2" defer></script>
+<script src="kabao.js?v=de1bfdd4" defer></script>
 </body>
 </html>
