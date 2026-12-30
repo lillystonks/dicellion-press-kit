@@ -70,25 +70,37 @@
   (function () {
     var behind = $("[data-behind]"), front = $("[data-front]"), fans = $("[data-fans]"), touch = matchMedia("(pointer: coarse)").matches && !!window.DeviceOrientationEvent, tilted = null, keys = 0, keyed = -9, top = { crowd: new Crowd(hero, { low: function (w, h) { return w > h && !touch ? .78 : .72; }, roll: .025, rolls: true, look: ["#7A1230", "#F2A93B", "#FFE08A"], stand: function (w, h) { return w > h ? .66 : .8; }, who: [["bao", "joy", .078], ["matcha", "smile", .06], ["blossom", "shy", .058], ["gigi", "silly", .058], ["momo", "smile", .058]] }) };
     // the dragon's way round the name, from its head: parts of the picture's width and height, from the middle. Upright screens have one of their own.
-    // Its links are laid end to end along it, so that it never comes apart whatever the size
-    var WIDE = [[-.325, -.2], [-.2, -.225], [-.04, -.2], [.16, -.235], [.33, -.19], [.405, -.02], [.33, .15], [.14, .2], [-.06, .175], [-.24, .205], [-.4, .2], [-.52, .27]],
+    // Its links are laid end to end along it, always the same ones, so that it never comes apart and none of them jumps. The whole body is behind the name, each link over the next, so that every gold ring shows. A ripple runs from the head to the tail, one every two seconds
+    var WIDE = [[-.325, -.165], [-.2, -.205], [-.04, -.2], [.16, -.235], [.33, -.19], [.405, -.02], [.33, .15], [.14, .2], [-.06, .175], [-.24, .205], [-.4, .2], [-.52, .27]],
       TALL = [[-.22, -.17], [.02, -.205], [.24, -.185], [.42, -.11], [.44, .02], [.3, .115], [.08, .125], [-.14, .11], [-.33, .135], [-.46, .2], [-.6, .24]];
-    function dragon(back, fore, W, H) {
-      var wide = W > H, way = wide ? WIDE : TALL, n = way.length - 1, X = wide ? Math.min(W, H * 1.75) : W, link = wide ? Math.min(H * .215, X * .15) : Math.min(W * .32, H * .17), cy = H * (wide ? .425 : .36), P = [], spots = [], k;
+    var path = null;
+    // where the dragon lies when it is still: a point every tenth of a link, and the way it is heading there
+    function lie(W, H) {
+      var wide = W > H, way = wide ? WIDE : TALL, n = way.length - 1, X = wide ? Math.min(W, H * 1.75) : W, link = wide ? Math.min(H * .215, X * .15) : Math.min(W * .32, H * .17), cy = H * (wide ? .425 : .36), step = link * .1, line = [], links = [], gone = 0, was = null, k;
       hero.style.setProperty("--name", (wide ? X * .43 : W * .8).toFixed(1) + "px"); hero.style.setProperty("--at", wide ? "42%" : "33.5%");
-      function at(i) { return way[Math.max(0, Math.min(n, i))]; }
-      for (k = 0; k <= 240; k++) {
-        var i = Math.min(n - 1, Math.floor(k / 240 * n)), u = k / 240 * n - i, a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2);
-        var q = [0, 1].map(function (z) { return .5 * (2 * b[z] + (c[z] - a[z]) * u + (2 * a[z] - 5 * b[z] + 4 * c[z] - d[z]) * u * u + (3 * b[z] - a[z] - 3 * c[z] + d[z]) * u * u * u); });
-        P.push([W / 2 + q[0] * X, cy + q[1] * H + Math.sin(k * .052 - clock * 2.4) * link * .1 * Math.min(1, k / 30)]);
+      function spot(i) { return way[Math.max(0, Math.min(n, i))]; }
+      for (k = 0; k <= 2400; k++) {
+        var i = Math.min(n - 1, Math.floor(k / 2400 * n)), u = k / 2400 * n - i, a = spot(i - 1), b = spot(i), c = spot(i + 1), d = spot(i + 2);
+        var q = [0, 1].map(function (z) { return .5 * (2 * b[z] + (c[z] - a[z]) * u + (2 * a[z] - 5 * b[z] + 4 * c[z] - d[z]) * u * u + (3 * b[z] - a[z] - 3 * c[z] + d[z]) * u * u * u); }), p = [W / 2 + q[0] * X, cy + q[1] * H];
+        if (was) gone += Math.hypot(p[0] - was[0], p[1] - was[1]); was = p; if (gone >= line.length * step) line.push(p);
       }
-      for (var gone = 0, next = link * .62, w = link, j = 1; j <= 240; j++) {
-        gone += Math.hypot(P[j][0] - P[j - 1][0], P[j][1] - P[j - 1][1]); if (gone < next) continue;
-        var o = P[Math.max(0, j - 5)], e = P[Math.min(240, j + 5)]; spots.push([P[j][0], P[j][1], Math.atan2(e[1] - o[1], e[0] - o[0]), w, j]); w = link * (1 - .16 * j / 240); next += w * .59;
-      }
+      for (var e = line[line.length - 1], f = line[line.length - 2], m = 1; m <= 40; m++) line.push([e[0] + (e[0] - f[0]) * m, e[1] + (e[1] - f[1]) * m]);                      // room for the tail to slide
+      line.forEach(function (p, i) { var o = line[Math.max(0, i - 3)], e = line[Math.min(line.length - 1, i + 3)]; p.push(Math.atan2(e[1] - o[1], e[0] - o[0])); });
+      for (var far = link * .62, w; far < gone; far += w * .59) { w = link * (1 - .16 * far / gone); links.push({ far: far, w: w }); }
+      path = { W: W, H: H, link: link, step: step, line: line, links: links };
+    }
+    function dragon(back, fore, W, H) {
+      if (!path || path.W !== W || path.H !== H) lie(W, H); var link = path.link, line = path.line, all = path.links, P, run = [0], j = 0, k;
+      P = line.map(function (p, i) { var far = i * .1, out = Math.sin(far * 1.55 - clock * Math.PI) * link * (.07 + .08 * Math.min(1, far / 2)); return [p[0] - Math.sin(p[2]) * out, p[1] + Math.cos(p[2]) * out]; });
+      for (k = 1; k < P.length; k++) run.push(run[k - 1] + Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]));
+      function along(far) { far = Math.max(0, far); while (j > 0 && run[j] > far) j--; while (j < run.length - 2 && run[j + 1] < far) j++; var u = (far - run[j]) / (run[j + 1] - run[j]); return [P[j][0] + (P[j + 1][0] - P[j][0]) * u, P[j][1] + (P[j + 1][1] - P[j][1]) * u]; }
       function put(g, name, x, y, turn, w, px, py) { var p = pic("dragon-" + name); if (!ready(p)) return; g.save(); g.translate(x, y); g.rotate(turn); g.drawImage(p, -w * px, -w * py, w, w); g.restore(); }
-      for (k = spots.length - 1; k >= 0; k--) { var s = spots[k], end = k === spots.length - 1; put(s[4] > 120 ? fore : back, end ? "tail" : k % 3 ? "body-scale" : "body-cloud", s[0], s[1], s[2], s[3], end ? .3 : .5, end ? .65 : .5); }
-      put(fore, "head", P[0][0] + link * .16, P[0][1], Math.sin(clock * 2.4) * .06, link * 1.62, .74, .58);
+      for (k = all.length - 1; k >= 0; k--) {
+        var s = all[k], end = k === all.length - 1, o = along(s.far - s.w * .3), c = along(s.far), e = along(s.far + s.w * .3);
+        put(back, end ? "tail" : k % 3 ? "body-scale" : "body-cloud", c[0], c[1], Math.atan2(e[1] - o[1], e[0] - o[0]), s.w, end ? .3 : .5, end ? .65 : .5);
+      }
+      var neck = along(link * .8), still = line[8], nod = Math.atan2(neck[1] - P[0][1], neck[0] - P[0][0]) - Math.atan2(still[1] - line[0][1], still[0] - line[0][0]);                  // the head goes with the neck
+      put(fore, "head", P[0][0] + link * .16, P[0][1], nod, link * 1.62, .74, .58);
     }
     top.step = function (dt) { top.crowd.step(dt, tilted !== null ? tilted : keys || (clock - keyed < 1.2 ? 0 : null)); };
     top.draw = function () {
