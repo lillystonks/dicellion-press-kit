@@ -38,7 +38,6 @@ h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.05; font-
 .line span { display: block; } .line { margin-top: 22px; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.35; color: var(--amber); }
 .lede { margin-top: 16px; max-width: 40ch; font-size: 1.125rem; }
 .fine { margin-top: 24px; color: var(--dim); font-size: 1rem; }
-.still { font: inherit; color: inherit; background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; } .still:hover { color: var(--cream); }
 
 .chapter { padding: clamp(80px, 11vw, 140px) 0 0; }
 .column { max-width: 43rem; margin: 0 auto; padding: 0 24px; }
@@ -54,7 +53,7 @@ footer { margin-top: clamp(70px, 9vw, 110px); padding: 32px 24px 44px; text-alig
 
 @media (max-width: 860px) {
   .seat { display: flex; flex-direction: column; gap: 0; padding: 92px 24px 20px; text-align: center; }
-  .words { display: contents; } .phone { order: 1; width: min(340px, 100%); margin: 30px 0 32px; } .lede { order: 2; margin-top: 0; } .fine { order: 3; } .line { margin-top: 14px; } .fine .still { display: block; margin: 0 auto; }
+  .words { display: contents; } .phone { order: 1; width: min(340px, 100%); margin: 30px 0 32px; } .lede { order: 2; margin-top: 0; } .fine { order: 3; } .line { margin-top: 14px; }
   .pair { grid-template-columns: minmax(0, 1fr); } .pair picture { max-width: 440px; justify-self: center; } .cards { grid-template-columns: minmax(0, 402px); justify-content: center; }
 }
 @media (max-width: 560px) { .bar { padding-inline: 16px; } .bar nav { gap: 14px; font-size: 1rem; } dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }

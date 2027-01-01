@@ -59,12 +59,11 @@
     var pressed = 0; box.addEventListener("pointerdown", function (e) { pressed = e.timeStamp; }); box.addEventListener("click", function (e) { if (!e.target.closest("a, button") && e.timeStamp - pressed < 350) me.jump(); });
   }
 
-  // ---- one clock for every moving picture, running only while one of them is in sight; any pause button stops them all
+  // ---- one clock for every moving picture, running whenever one of them is in sight, unless the device asks for less movement
   function frame(now) { if (!running) return; var dt = Math.min(.05, (now - last) / 1000 || 0); last = now; for (var n = 0; n < 2; n++) { clock += dt / 2; scenes.forEach(function (s) { if (s.seen) s.step(dt / 2); }); } scenes.forEach(function (s) { if (s.seen) s.draw(); }); requestAnimationFrame(frame); }
   function settle() { var go = !stopped && !document.hidden && scenes.some(function (s) { return s.seen; }); if (go && !running) { last = performance.now(); running = true; requestAnimationFrame(frame); } running = go; document.body.classList.toggle("still", stopped); }
   function scene(box, s) { s.seen = false; scenes.push(s); new IntersectionObserver(function (e) { s.seen = e[e.length - 1].isIntersecting; settle(); }).observe(box); addEventListener("resize", function () { if (s.crowd) s.crowd.measure(); s.draw(); }); }
-  var stops = $$("[data-still]"); function label() { stops.forEach(function (b) { b.hidden = false; b.setAttribute("aria-label", stopped ? "Start the moving pictures" : "Pause the moving pictures"); }); }
-  function play(on) { stopped = !on; label(); settle(); } stops.forEach(function (b) { b.addEventListener("click", function () { play(stopped); }); }); label(); document.addEventListener("visibilitychange", settle);
+  document.addEventListener("visibilitychange", settle);
 
   // ---- the top: a dragon swims round the name. Everyone rolls along by themselves until a tilted phone, or the arrow keys, takes over
   (function () {
@@ -128,7 +127,7 @@
     if (touch) {
       ask.hidden = false;
       ask.addEventListener("click", function () {
-        function on() { addEventListener("deviceorientation", feel); play(true); }
+        function on() { addEventListener("deviceorientation", feel); stopped = false; settle(); }
         if (!DeviceOrientationEvent.requestPermission) on(); else DeviceOrientationEvent.requestPermission().then(function (a) { if (a === "granted") on(); else ask.hidden = true; }).catch(function () { ask.hidden = true; });
       });
     }
@@ -157,11 +156,11 @@
     scene(box, pile);
   })();
 
-  // ---- above the footer: who lives in five of the worlds, each in a slice of their own. The one you point at opens wider
+  // ---- above the footer: who lives in five of the worlds, each in a slice of their own, behind a hill with nobody on it. The one you point at opens wider
   (function () {
     var box = $("[data-everyone]"), page = $("[data-crowd]"), slices = $$("[data-everyone] .slice"), heads = $$("[data-everyone] .head"), whos = $$("[data-everyone] .who");
-    var end = { crowd: new Crowd(box, { low: function () { return .875; }, roll: .016, look: ["#074139", "#B9D00B", "#E3EE84"], stand: function (w) { return w > 760 ? .72 : .84; }, who: [["bao", "joy", .078], ["momo", "smile", .062], ["sumi", "proud", .06], ["gigi", "silly", .06], ["blossom", "shy", .06], ["matcha", "smile", .06]] }) };
-    end.step = function (dt) { end.crowd.step(dt, null); };
+    var end = { crowd: new Crowd(box, { low: function () { return .875; }, roll: .016, look: ["#074139", "#B9D00B", "#E3EE84"], stand: function () { return 0; }, who: [] }) };
+    end.step = function () {};
     end.draw = function () {
       end.crowd.draw(sheet(page, end.crowd.W, end.crowd.H)); var down = (1 + Math.cos(clock * TAU * 2)) / 2;
       heads.forEach(function (h, i) { h.style.transform = "rotate(" + (Math.sin(clock * TAU + i * 1.3) * 2.2).toFixed(2) + "deg)"; whos[i].style.transform = "scaleY(" + (1 - .014 * down).toFixed(4) + ")"; });
@@ -170,7 +169,7 @@
     slices.forEach(function (x) { x.addEventListener("pointerenter", function () { open(x); }); }); box.addEventListener("pointerleave", function () { open(null); });
     // the pictures are fetched when they are nearly in sight
     new IntersectionObserver(function (e, me) { if (e.some(function (x) { return x.isIntersecting; })) { box.classList.add("near"); me.disconnect(); } }, { rootMargin: "1200px" }).observe(box);
-    for (var n = 0; n < 130; n++) { clock += 1 / 60; end.step(1 / 60); } end.draw(); scene(box, end);
+    end.draw(); scene(box, end);
   })();
 
   // ---- the ledges: a strip of turf under each row, however many buns fit across

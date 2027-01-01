@@ -4,18 +4,17 @@
   var calm = matchMedia("(prefers-reduced-motion: reduce)"), bar = document.querySelector(".bar"), $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
 
   // ---- the hour: it opens at the hour it is where you are
-  var video = document.querySelector(".screen video"), poster = document.querySelector("[data-poster]"), hold = document.querySelector("[data-still]"), held = false, seen = true;
+  var video = document.querySelector(".screen video"), poster = document.querySelector("[data-poster]"), seen = true;
   function set(hour) {
     document.body.dataset.hour = hour; poster.src = "assets/" + hour + ".jpg"; $$("[data-set]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.set === hour); });
     if (calm.matches) return;
     video.classList.remove("on"); video.textContent = "";
     [["-hevc.mp4", 'video/mp4; codecs="hvc1"'], [".mp4", "video/mp4"]].forEach(function (s) { var e = document.createElement("source"); e.src = "assets/" + hour + s[0]; e.type = s[1]; video.appendChild(e); });
-    video.load(); if (!held) play();
+    video.load(); play();
   }
-  function play() { video.play().then(function () { hold.hidden = false; }).catch(function () {}); }
+  function play() { video.play().catch(function () {}); }
   video.addEventListener("playing", function () { video.classList.add("on"); });
-  function settle() { if (!video.firstChild) return; if (held || !seen || document.hidden) video.pause(); else play(); }
-  hold.addEventListener("click", function () { held = !held; hold.textContent = held ? "Carry on" : "Pause the tower"; settle(); });
+  function settle() { if (!video.firstChild) return; if (!seen || document.hidden) video.pause(); else play(); }
   $$("[data-set]").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.set); }); });
   document.addEventListener("visibilitychange", settle);
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; settle(); }).observe(video);
