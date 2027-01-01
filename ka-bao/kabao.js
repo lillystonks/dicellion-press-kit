@@ -71,7 +71,7 @@
     var behind = $("[data-behind]"), front = $("[data-front]"), fans = $("[data-fans]"), touch = matchMedia("(pointer: coarse)").matches && !!window.DeviceOrientationEvent, tilted = null, keys = 0, keyed = -9, top = { crowd: new Crowd(hero, { low: function (w, h) { return w > h && !touch ? .78 : .72; }, roll: .025, rolls: true, look: ["#7A1230", "#F2A93B", "#FFE08A"], stand: function (w, h) { return w > h ? .66 : .8; }, who: [["bao", "joy", .078], ["matcha", "smile", .06], ["blossom", "shy", .058], ["gigi", "silly", .058], ["momo", "smile", .058]] }) };
     // the dragon's way round the name, from its head: parts of the picture's width and height, from the middle. Upright screens have one of their own.
     // Its links are laid end to end along it, always the same ones, so that it never comes apart and none of them jumps. The whole body is behind the name, each link over the next, so that every gold ring shows. A ripple runs from the head to the tail, one every two seconds
-    var WIDE = [[-.325, -.165], [-.2, -.205], [-.04, -.2], [.16, -.235], [.33, -.19], [.405, -.02], [.33, .15], [.14, .2], [-.06, .175], [-.24, .205], [-.4, .2], [-.52, .27]],
+    var WIDE = [[-.325, -.165], [-.2, -.218], [-.04, -.232], [.16, -.24], [.33, -.19], [.405, -.02], [.33, .15], [.14, .2], [-.06, .175], [-.24, .205], [-.4, .2], [-.52, .27]],
       TALL = [[-.22, -.17], [.02, -.205], [.24, -.185], [.42, -.11], [.44, .02], [.3, .115], [.08, .125], [-.14, .11], [-.33, .135], [-.46, .2], [-.6, .24]];
     var path = null;
     // where the dragon lies when it is still: a point every tenth of a link, and the way it is heading there
@@ -95,9 +95,18 @@
       for (k = 1; k < P.length; k++) run.push(run[k - 1] + Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]));
       function along(far) { far = Math.max(0, far); while (j > 0 && run[j] > far) j--; while (j < run.length - 2 && run[j + 1] < far) j++; var u = (far - run[j]) / (run[j + 1] - run[j]); return [P[j][0] + (P[j + 1][0] - P[j][0]) * u, P[j][1] + (P[j + 1][1] - P[j][1]) * u]; }
       function put(g, name, x, y, turn, w, px, py) { var p = pic("dragon-" + name); if (!ready(p)) return; g.save(); g.translate(x, y); g.rotate(turn); g.drawImage(p, -w * px, -w * py, w, w); g.restore(); }
+      function lay(k) { var s = all[k], o = along(s.far - s.w * .3), c = along(s.far), e = along(s.far + s.w * .3); return [c[0], c[1], Math.atan2(e[1] - o[1], e[0] - o[0]), s.w]; }
+      // the game's legs, a pair on the third part and a pair on the seventh, each turning with its part: the near one over the pale belly and under the scales,
+      // the far one, darker and a little further on, behind the whole body. Their tops are cut off and out of sight; the hind one's feather goes over the scales. A step every two beats, one after another
+      function leg(k, s, away, part) {
+        var hind = k === 6, x = s[3] * (hind ? away ? -.37 : -.13 : away ? -.2 : .097), y = s[3] * ((away ? -.07 : -.04) - (hind ? .02 : 0)), c = Math.cos(s[2]), n = Math.sin(s[2]);
+        put(back, (hind ? "hind" : "fore") + (away ? "-far" : part || ""), s[0] + x * c - y * n, s[1] + x * n + y * c, s[2] + Math.sin(clock * TAU + (hind ? Math.PI : 0) + (away ? Math.PI * (hind ? .35 : .8) : 0)) * .14, s[3] * .75, hind ? .252 : .57, hind ? .258 : .21);
+      }
+      leg(2, lay(2), true); leg(6, lay(6), true);
       for (k = all.length - 1; k >= 0; k--) {
-        var s = all[k], end = k === all.length - 1, o = along(s.far - s.w * .3), c = along(s.far), e = along(s.far + s.w * .3);
-        put(back, end ? "tail" : k % 3 ? "body-scale" : "body-cloud", c[0], c[1], Math.atan2(e[1] - o[1], e[0] - o[0]), s.w, end ? .3 : .5, end ? .65 : .5);
+        var s = lay(k), end = k === all.length - 1;
+        put(back, end ? "tail" : k % 3 === 1 ? "body-cloud" : "body-scale", s[0], s[1], s[2], s[3], end ? .3 : .5, end ? .65 : .5);
+        if (k === 2 || k === 6) { leg(k, s); put(back, "coat-scale", s[0], s[1], s[2], s[3], .5, .5); if (k === 6) leg(k, s, false, "-feather"); }
       }
       var neck = along(link * .8), still = line[8], nod = Math.atan2(neck[1] - P[0][1], neck[0] - P[0][0]) - Math.atan2(still[1] - line[0][1], still[0] - line[0][0]);                  // the head goes with the neck
       put(fore, "head", P[0][0] + link * .16, P[0][1], nod, link * 1.62, .74, .58);
